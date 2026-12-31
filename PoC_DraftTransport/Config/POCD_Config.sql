@@ -83,6 +83,18 @@ INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES
 ('L', 75, 'LEADER_WILHELMINA'),
 ('L', 76, 'LEADER_WU_ZETIAN'),
 ('L', 77, 'LEADER_YONGLE'),
+('L', 78, 'LEADER_CVS_ANACAONA'),
+('L', 79, 'LEADER_JFD_OLYMPIAS'),
+('L', 80, 'LEADER_JFD_STANISLAW'),
+('L', 81, 'LEADER_LIME_PHOE_AHIRAM'),
+('L', 82, 'LEADER_LIME_TEO_OWL'),
+('L', 83, 'LEADER_LIME_THULE_DAVE'),
+('L', 84, 'LEADER_LL_TEKINICH_II'),
+('L', 85, 'LEADER_MER_MARIA_THERESA'),
+('L', 86, 'LEADER_MER_THEODORIC'),
+('L', 87, 'LEADER_SUK_AL_HASAN'),
+('L', 88, 'LEADER_SUK_TRISONG_DETSEN'),
+('L', 89, 'LEADER_SUK_VERCINGETORIX_DLC'),
 ('C', 1, 'CIVILIZATION_AMERICA'),
 ('C', 2, 'CIVILIZATION_ARABIA'),
 ('C', 3, 'CIVILIZATION_AUSTRALIA'),
@@ -133,6 +145,13 @@ INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES
 ('C', 48, 'CIVILIZATION_SWEDEN'),
 ('C', 49, 'CIVILIZATION_VIETNAM'),
 ('C', 50, 'CIVILIZATION_ZULU'),
+('C', 51, 'CIVILIZATION_CVS_TAINO'),
+('C', 52, 'CIVILIZATION_LIME_TEOTIHUACAN'),
+('C', 53, 'CIVILIZATION_LIME_THULE'),
+('C', 54, 'CIVILIZATION_MER_AUSTRIA'),
+('C', 55, 'CIVILIZATION_MER_GOTHS'),
+('C', 56, 'CIVILIZATION_SUK_SWAHILI'),
+('C', 57, 'CIVILIZATION_SUK_TIBET'),
 ('D', 1, 'DISTRICT_ACROPOLIS'),
 ('D', 2, 'DISTRICT_BATH'),
 ('D', 3, 'DISTRICT_COTHON'),
@@ -149,6 +168,9 @@ INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES
 ('D', 14, 'DISTRICT_SUGUBA'),
 ('D', 15, 'DISTRICT_THANH'),
 ('D', 16, 'DISTRICT_WATER_STREET_CARNIVAL'),
+('D', 17, 'DISTRICT_CVS_TAINO_UI'),
+('D', 18, 'DISTRICT_LIME_TEO_TOLLAN'),
+('D', 19, 'DISTRICT_SUK_DZONG'),
 ('B', 1, 'BUILDING_BASILIKOI_PAIDES'),
 ('B', 2, 'BUILDING_ELECTRONICS_FACTORY'),
 ('B', 3, 'BUILDING_FILM_STUDIO'),
@@ -165,6 +187,10 @@ INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES
 ('B', 14, 'BUILDING_THERMAL_BATH'),
 ('B', 15, 'BUILDING_TLACHTLI'),
 ('B', 16, 'BUILDING_TSIKHE'),
+('B', 17, 'BUILDING_MER_COFFEE_HOUSE'),
+('B', 18, 'BUILDING_MER_HLAIW'),
+('B', 19, 'BUILDING_SUK_PILLAR_TOMB'),
+('B', 20, 'LEADER_BUILDING_LIME_PHOE_AHIRAM_TOMB'),
 ('I', 1, 'IMPROVEMENT_CHATEAU'),
 ('I', 2, 'IMPROVEMENT_CHEMAMULL'),
 ('I', 3, 'IMPROVEMENT_FEITORIA'),
@@ -188,6 +214,9 @@ INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES
 ('I', 21, 'IMPROVEMENT_STEPWELL'),
 ('I', 22, 'IMPROVEMENT_TERRACE_FARM'),
 ('I', 23, 'IMPROVEMENT_ZIGGURAT'),
+('I', 24, 'IMPROVEMENT_CVS_ANACAONA_UI'),
+('I', 25, 'IMPROVEMENT_LIME_THULE_WBH'),
+('I', 26, 'IMPROVEMENT_SUK_DUNON'),
 ('U', 1, 'UNIT_AMERICAN_P51'),
 ('U', 2, 'UNIT_AMERICAN_ROUGH_RIDER'),
 ('U', 3, 'UNIT_ARABIAN_MAMLUK'),
@@ -245,7 +274,20 @@ INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES
 ('U', 55, 'UNIT_SUMERIAN_WAR_CART'),
 ('U', 56, 'UNIT_SWEDEN_CAROLEAN'),
 ('U', 57, 'UNIT_VIETNAMESE_VOI_CHIEN'),
-('U', 58, 'UNIT_ZULU_IMPI');
+('U', 58, 'UNIT_ZULU_IMPI'),
+('U', 59, 'UNIT_CVS_TAINO_UU'),
+('U', 60, 'UNIT_ENGLISH_LONGBOWMAN'),
+('U', 61, 'UNIT_GERMAN_PANZER'),
+('U', 62, 'UNIT_GREAT_DIPLOMAT'),
+('U', 63, 'UNIT_JFD_UHLAN'),
+('U', 64, 'UNIT_LIME_TEO_OWL_WARRIOR'),
+('U', 65, 'UNIT_LIME_THULE_DOGSLED'),
+('U', 66, 'UNIT_MER_GADRAUHT'),
+('U', 67, 'UNIT_MER_GRENZER'),
+('U', 68, 'UNIT_MER_MILITOND'),
+('U', 69, 'UNIT_ROMAN_ONAGER'),
+('U', 70, 'UNIT_SUK_JAHAZI'),
+('U', 71, 'UNIT_SUK_TIBET_RTA_PA');
 
 -- the lobby needs the bit counts too
 CREATE TABLE IF NOT EXISTS POCD_Cats (
@@ -254,7 +296,7 @@ CREATE TABLE IF NOT EXISTS POCD_Cats (
 	PRIMARY KEY (Cat)
 );
 INSERT OR REPLACE INTO POCD_Cats (Cat, Bits) VALUES
-('L', 7),('C', 6),('D', 5),('B', 5),('I', 5),('U', 6);
+('L', 7),('C', 6),('D', 5),('B', 5),('I', 5),('U', 7);
 CREATE TABLE IF NOT EXISTS POCD_Settings (
 	Name TEXT NOT NULL,
 	Value INTEGER NOT NULL,
@@ -266,11 +308,11 @@ INSERT OR REPLACE INTO POCD_Settings (Name, Value) VALUES ('MaxSlots', 14);
 INSERT INTO Parameters (ParameterId, Name, Description, Domain, Hash, DefaultValue, ConfigurationGroup, ConfigurationId, GroupId,
 	Visible, ReadOnly, SupportsSinglePlayer, SupportsLANMultiplayer, SupportsInternetMultiplayer, SupportsHotSeat, SupportsPlayByCloud,
 	ChangeableAfterGameStart, SortIndex) VALUES
-('PocdCiv', 'LOC_POCD_MENU_CIV', 'LOC_POCD_MENU_CIV', 'POCD_Civilizations', 0, 'RANDOM', 'Player', 'POCD_CIV', 'PlayerOptions', 1, 0, 0, 1, 1, 0, 0, 0, 3101),
-('PocdDistrict', 'LOC_POCD_MENU_DISTRICT', 'LOC_POCD_MENU_DISTRICT', 'POCD_Districts', 0, 'RANDOM', 'Player', 'POCD_UD', 'PlayerOptions', 1, 0, 0, 1, 1, 0, 0, 0, 3102),
-('PocdBuilding', 'LOC_POCD_MENU_BUILDING', 'LOC_POCD_MENU_BUILDING', 'POCD_Buildings', 0, 'RANDOM', 'Player', 'POCD_UB', 'PlayerOptions', 1, 0, 0, 1, 1, 0, 0, 0, 3103),
-('PocdImprovement', 'LOC_POCD_MENU_IMPROVEMENT', 'LOC_POCD_MENU_IMPROVEMENT', 'POCD_Improvements', 0, 'RANDOM', 'Player', 'POCD_UI', 'PlayerOptions', 1, 0, 0, 1, 1, 0, 0, 0, 3104),
-('PocdUnit', 'LOC_POCD_MENU_UNIT', 'LOC_POCD_MENU_UNIT', 'POCD_Units', 0, 'RANDOM', 'Player', 'POCD_UU', 'PlayerOptions', 1, 0, 0, 1, 1, 0, 0, 0, 3105);
+('PocdCiv', 'LOC_POCD_MENU_CIV', 'LOC_POCD_MENU_CIV', 'POCD_Civilizations', 0, 'RANDOM', 'Player', 'POCD_CIV', 'PlayerOptions', 1, 0, 1, 1, 1, 1, 0, 0, 3101),
+('PocdDistrict', 'LOC_POCD_MENU_DISTRICT', 'LOC_POCD_MENU_DISTRICT', 'POCD_Districts', 0, 'RANDOM', 'Player', 'POCD_UD', 'PlayerOptions', 1, 0, 1, 1, 1, 1, 0, 0, 3102),
+('PocdBuilding', 'LOC_POCD_MENU_BUILDING', 'LOC_POCD_MENU_BUILDING', 'POCD_Buildings', 0, 'RANDOM', 'Player', 'POCD_UB', 'PlayerOptions', 1, 0, 1, 1, 1, 1, 0, 0, 3103),
+('PocdImprovement', 'LOC_POCD_MENU_IMPROVEMENT', 'LOC_POCD_MENU_IMPROVEMENT', 'POCD_Improvements', 0, 'RANDOM', 'Player', 'POCD_UI', 'PlayerOptions', 1, 0, 1, 1, 1, 1, 0, 0, 3104),
+('PocdUnit', 'LOC_POCD_MENU_UNIT', 'LOC_POCD_MENU_UNIT', 'POCD_Units', 0, 'RANDOM', 'Player', 'POCD_UU', 'PlayerOptions', 1, 0, 1, 1, 1, 1, 0, 0, 3105);
 
 INSERT INTO Queries (QueryId, SQL) VALUES
 ('POCD_CivValues', 'SELECT ''POCD_Civilizations'' AS Domain, p.CivilizationType AS Value, p.CivilizationName AS Name, p.CivilizationAbilityDescription AS Description, p.CivilizationIcon AS Icon, 100 AS SortIndex FROM Players p JOIN POCD_Index x ON x.Cat = ''C'' AND x.Entity = p.CivilizationType WHERE p.Domain = ''Players:Expansion2_Players'' GROUP BY p.CivilizationType'),
@@ -287,13 +329,6 @@ INSERT OR REPLACE INTO DomainValues (Domain, Value, Name, Description, Icon, Sor
 -- civilizations may repeat in the draft (only leaders are unique)
 UPDATE Parameters SET DefaultValue = 0 WHERE ParameterId = 'NoDupeCivilizations';
 
--- v23: game setting "stock binding" (off: free draft)
-INSERT INTO Parameters (ParameterId, Name, Description, Domain, Hash, DefaultValue, ConfigurationGroup, ConfigurationId, GroupId,
-	Visible, ReadOnly, SupportsSinglePlayer, SupportsLANMultiplayer, SupportsInternetMultiplayer, SupportsHotSeat, SupportsPlayByCloud,
-	ChangeableAfterGameStart, SortIndex) VALUES
-('PocdStockBind', 'LOC_POCD_STOCK_BIND_NAME', 'LOC_POCD_STOCK_BIND_DESC', 'bool', 0, 0, 'Game', 'POCD_STOCK_BIND', 'GameOptions',
-	1, 0, 0, 1, 1, 0, 0, 0, 3200);
-
 -- 0.1.1: Gathering Storm only (network games only: single player, hot seat and cloud games
 -- have none of the draft's menus and settings, see the Supports* columns above)
 INSERT INTO ParameterDependencies (ParameterId, ConfigurationGroup, ConfigurationId, Operator, ConfigurationValue) VALUES
@@ -301,43 +336,28 @@ INSERT INTO ParameterDependencies (ParameterId, ConfigurationGroup, Configuratio
 ('PocdDistrict', 'Game', 'RULESET', 'Equals', 'RULESET_EXPANSION_2'),
 ('PocdBuilding', 'Game', 'RULESET', 'Equals', 'RULESET_EXPANSION_2'),
 ('PocdImprovement', 'Game', 'RULESET', 'Equals', 'RULESET_EXPANSION_2'),
-('PocdUnit', 'Game', 'RULESET', 'Equals', 'RULESET_EXPANSION_2'),
-('PocdStockBind', 'Game', 'RULESET', 'Equals', 'RULESET_EXPANSION_2');
-
--- v23: unique items named in the ability descriptions (locked in the draft when stock binding is on)
-CREATE TABLE IF NOT EXISTS POCD_Locks (
-	Owner TEXT NOT NULL,
-	Cat TEXT NOT NULL,
-	ItemType TEXT NOT NULL,
-	PRIMARY KEY (Owner, Cat)
-);
-INSERT OR REPLACE INTO POCD_Locks (Owner, Cat, ItemType) VALUES
-('LEADER_AMANITORE', 'I', 'IMPROVEMENT_PYRAMID'),
-('LEADER_BASIL', 'U', 'UNIT_BYZANTINE_TAGMA'),
-('LEADER_CATHERINE_DE_MEDICI_ALT', 'I', 'IMPROVEMENT_CHATEAU'),
-('LEADER_DIDO', 'D', 'DISTRICT_COTHON'),
-('LEADER_HARALD_ALT', 'B', 'BUILDING_STAVE_CHURCH'),
-('LEADER_HARDRADA', 'U', 'UNIT_NORWEGIAN_LONGSHIP'),
-('LEADER_KRISTINA', 'B', 'BUILDING_QUEENS_BIBLIOTHEQUE'),
-('LEADER_MATTHIAS_CORVINUS', 'U', 'UNIT_HUNGARY_BLACK_ARMY'),
-('LEADER_MVEMBA', 'D', 'DISTRICT_MBANZA'),
-('LEADER_PACHACUTI', 'I', 'IMPROVEMENT_MOUNTAIN_ROAD'),
-('LEADER_SULEIMAN', 'U', 'UNIT_SULEIMAN_JANISSARY'),
-('LEADER_THEODORA', 'D', 'DISTRICT_HIPPODROME'),
-('LEADER_T_ROOSEVELT_ROUGHRIDER', 'U', 'UNIT_AMERICAN_ROUGH_RIDER'),
-('LEADER_VICTORIA', 'D', 'DISTRICT_ROYAL_NAVY_DOCKYARD'),
-('LEADER_VICTORIA', 'U', 'UNIT_ENGLISH_REDCOAT'),
-('CIVILIZATION_INCA', 'I', 'IMPROVEMENT_TERRACE_FARM'),
-('CIVILIZATION_KOREA', 'D', 'DISTRICT_SEOWON'),
-('CIVILIZATION_MAYA', 'D', 'DISTRICT_OBSERVATORY'),
-('CIVILIZATION_SCYTHIA', 'U', 'UNIT_SCYTHIAN_HORSE_ARCHER');
+('PocdUnit', 'Game', 'RULESET', 'Equals', 'RULESET_EXPANSION_2');
 
 -- 0.1.3: items that are a leader's own mechanic, not a draft pick: not in the menus and not rolled;
 -- the leader always gets them in the game (Data/POCD_Apply.sql). Their POCD_Index numbers stay.
 CREATE TABLE IF NOT EXISTS POCD_LeaderMechanics (
-	LeaderType TEXT NOT NULL,
+	OwnerType TEXT NOT NULL,		-- leader type or civilization type that owns this mechanic
 	ItemType TEXT NOT NULL,
-	PRIMARY KEY (LeaderType, ItemType)
+	PRIMARY KEY (OwnerType, ItemType)
 );
-INSERT OR REPLACE INTO POCD_LeaderMechanics (LeaderType, ItemType) VALUES
-('LEADER_SIMON_BOLIVAR', 'UNIT_COMANDANTE_GENERAL');
+INSERT OR REPLACE INTO POCD_LeaderMechanics (OwnerType, ItemType) VALUES
+('LEADER_SIMON_BOLIVAR', 'UNIT_COMANDANTE_GENERAL'),
+('CIVILIZATION_MER_AUSTRIA', 'UNIT_GREAT_DIPLOMAT');
+
+-- 0.2.0: draft bans. One button in the lobby opens our own 6-tab ban window; these 6 hidden
+-- array parameters store the banned type strings in GameConfiguration (synchronized and saved
+-- by the game). InvertSelection: empty array = nothing banned.
+INSERT OR REPLACE INTO Parameters (ParameterId, Name, Description, Domain, Hash, Array, DefaultValue, ConfigurationGroup, ConfigurationId, GroupId,
+	Visible, ReadOnly, SupportsSinglePlayer, SupportsLANMultiplayer, SupportsInternetMultiplayer, SupportsHotSeat, SupportsPlayByCloud,
+	ChangeableAfterGameStart, UxHint, SortIndex) VALUES
+('PocdBanL', 'LOC_POCD_BAN_TAB_L', 'LOC_POCD_BAN_TAB_L', 'Players:Expansion2_Players', 0, 1, NULL, 'Game', 'POCD_BAN_L', 'GameOptions', 0, 0, 1, 1, 1, 1, 0, 0, 'InvertSelection', 3210),
+('PocdBanC', 'LOC_POCD_BAN_TAB_C', 'LOC_POCD_BAN_TAB_C', 'POCD_Civilizations', 0, 1, NULL, 'Game', 'POCD_BAN_C', 'GameOptions', 0, 0, 1, 1, 1, 1, 0, 0, 'InvertSelection', 3211),
+('PocdBanD', 'LOC_POCD_BAN_TAB_D', 'LOC_POCD_BAN_TAB_D', 'POCD_Districts', 0, 1, NULL, 'Game', 'POCD_BAN_D', 'GameOptions', 0, 0, 1, 1, 1, 1, 0, 0, 'InvertSelection', 3212),
+('PocdBanB', 'LOC_POCD_BAN_TAB_B', 'LOC_POCD_BAN_TAB_B', 'POCD_Buildings', 0, 1, NULL, 'Game', 'POCD_BAN_B', 'GameOptions', 0, 0, 1, 1, 1, 1, 0, 0, 'InvertSelection', 3213),
+('PocdBanI', 'LOC_POCD_BAN_TAB_I', 'LOC_POCD_BAN_TAB_I', 'POCD_Improvements', 0, 1, NULL, 'Game', 'POCD_BAN_I', 'GameOptions', 0, 0, 1, 1, 1, 1, 0, 0, 'InvertSelection', 3214),
+('PocdBanU', 'LOC_POCD_BAN_TAB_U', 'LOC_POCD_BAN_TAB_U', 'POCD_Units', 0, 1, NULL, 'Game', 'POCD_BAN_U', 'GameOptions', 0, 0, 1, 1, 1, 1, 0, 0, 'InvertSelection', 3215);

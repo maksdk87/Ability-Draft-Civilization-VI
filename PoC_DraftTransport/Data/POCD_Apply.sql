@@ -35,12 +35,13 @@ WHERE p.Cat = 'L' AND x.Entity IN (SELECT LeaderType FROM Leaders);
 INSERT OR REPLACE INTO POCD_SlotCivs (Slot, CivilizationType)
 SELECT p.Slot, x.Entity FROM POCD_SlotPicks p
 JOIN POCD_Index x ON x.Cat = 'C' AND x.Idx = p.Idx
-WHERE p.Cat = 'C' AND x.Entity IN (SELECT CivilizationType FROM Civilizations);
+WHERE p.Cat = 'C' AND x.Entity IN (SELECT CivilizationType FROM Civilizations)
+  AND p.Slot IN (SELECT Slot FROM POCD_Slots);
 
 INSERT OR IGNORE INTO POCD_SlotItems (Slot, ItemType)
 SELECT p.Slot, x.Entity FROM POCD_SlotPicks p
 JOIN POCD_Index x ON x.Cat = p.Cat AND x.Idx = p.Idx
-WHERE p.Cat IN ('D', 'B', 'I', 'U');
+WHERE p.Cat IN ('D', 'B', 'I', 'U') AND p.Slot IN (SELECT Slot FROM POCD_Slots);
 
 -- traits of major civilizations and their leaders (city-state, barbarian and placeholder traits are left alone)
 CREATE TABLE IF NOT EXISTS POCD_MajorTraits (
@@ -107,17 +108,19 @@ DELETE FROM LeaderTraits
 WHERE TraitType IN (SELECT TraitType FROM POCD_MajorItemTraits)
   AND LeaderType IN (SELECT LeaderType FROM POCD_Slots);
 
--- 0.1.3: items that are a leader's own mechanic, not a draft pick (Bolivar: Comandante General -
--- his ability grants them, the unit trait belongs to Gran Colombia). Same list as in Config.
+-- items that are a leader's or civilization's own mechanic, never a draft pick:
+-- Bolivar: Comandante General (leader); BBG Expanded Austria: Great Diplomat (civilization).
+-- Same list as in Config POCD_LeaderMechanics.
 CREATE TABLE IF NOT EXISTS POCD_LeaderMechanics (
-	LeaderType TEXT NOT NULL,
+	OwnerType TEXT NOT NULL,			-- LeaderType or CivilizationType
 	ItemType TEXT NOT NULL,
-	PRIMARY KEY (LeaderType, ItemType)
+	PRIMARY KEY (OwnerType, ItemType)
 );
-INSERT OR REPLACE INTO POCD_LeaderMechanics (LeaderType, ItemType) VALUES
-('LEADER_SIMON_BOLIVAR', 'UNIT_COMANDANTE_GENERAL');
+INSERT OR REPLACE INTO POCD_LeaderMechanics (OwnerType, ItemType) VALUES
+('LEADER_SIMON_BOLIVAR', 'UNIT_COMANDANTE_GENERAL'),
+('CIVILIZATION_MER_AUSTRIA', 'UNIT_GREAT_DIPLOMAT');
 
--- 4) picked unique items become the player's own (a leader mechanic is never a pick)
+-- 4) picked unique items become the player's own (a mechanic is never a pick)
 INSERT OR IGNORE INTO LeaderTraits (LeaderType, TraitType)
 SELECT s.LeaderType, m.TraitType
 FROM POCD_Slots s
@@ -125,12 +128,20 @@ JOIN POCD_SlotItems i ON i.Slot = s.Slot
 JOIN POCD_MajorItemTraits m ON m.ItemType = i.ItemType
 WHERE i.ItemType NOT IN (SELECT ItemType FROM POCD_LeaderMechanics);
 
--- 5) 0.1.3: a leader's mechanic stays with that leader, whatever was drafted and with any stock
---    binding; nobody else gets it (a picked Gran Colombia lost it in step 2)
+-- 5a) leader mechanics stay with that leader whatever was drafted and without any binding;
+--     nobody else gets them (step 2 already stripped them from a picked civilization)
 INSERT OR IGNORE INTO LeaderTraits (LeaderType, TraitType)
 SELECT s.LeaderType, m.TraitType
 FROM POCD_Slots s
-JOIN POCD_LeaderMechanics lm ON lm.LeaderType = s.LeaderType
+JOIN POCD_LeaderMechanics lm ON lm.OwnerType = s.LeaderType
+JOIN POCD_MajorItemTraits m ON m.ItemType = lm.ItemType;
+
+-- 5b) civilization mechanics stay with that civilization whatever leader leads it
+--     (Austria keeps Great Diplomat on its CivilizationTraits; step 2 stripped it on draft)
+INSERT OR IGNORE INTO CivilizationTraits (CivilizationType, TraitType)
+SELECT c.CivilizationType, m.TraitType
+FROM POCD_SlotCivs c
+JOIN POCD_LeaderMechanics lm ON lm.OwnerType = c.CivilizationType
 JOIN POCD_MajorItemTraits m ON m.ItemType = lm.ItemType;
 
 INSERT OR IGNORE INTO POCD_Hits (Name) VALUES ('apply_done');

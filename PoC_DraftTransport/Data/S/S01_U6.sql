@@ -1,0 +1,2 @@
+-- POCD_S1_U_B6
+INSERT OR IGNORE INTO POCD_SlotBits (Slot, Cat, Bit) VALUES (1, 'U', 6);

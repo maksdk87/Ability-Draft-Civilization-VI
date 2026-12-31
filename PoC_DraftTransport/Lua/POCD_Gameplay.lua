@@ -1,4 +1,4 @@
--- POCD 0.1.3 gameplay script
+-- POCD 0.2.0 gameplay script
 -- The draft is applied by the database when the game loads (conditional actions + POCD_Apply.sql).
 -- This script grants nothing. It only logs what the database gave each player.
 
@@ -23,7 +23,7 @@ local function DumpDraftTables()
 		else
 			local parts = {}
 			for _, r in ipairs(rows) do
-				table.insert(parts, tostring(r.Slot or "") .. ":" .. tostring(r.Cat and (r.Cat .. "#" .. tostring(r.Idx)) or r.LeaderType or (r.AdjacencyId and (r.AdjacencyId .. ">" .. tostring(r.CivilizationType))) or r.CivilizationType or r.ItemType or r.NewId or r.Name))
+				table.insert(parts, tostring(r.Slot or "") .. ":" .. tostring(r.Cat and (r.Cat .. "#" .. tostring(r.Idx)) or r.LeaderType or (r.AdjacencyId and (r.AdjacencyId .. ">" .. tostring(r.CivilizationType))) or r.OwnerType or r.CivilizationType or r.ItemType or r.NewId or r.Name))
 			end
 			Log("table " .. t .. " (" .. #rows .. "): " .. table.concat(parts, ", "))
 		end
@@ -101,8 +101,6 @@ local function LogPlayers()
 	end
 	DumpDraftTables()
 	LogStarts()
-	local okB, bind = pcall(GameConfiguration.GetValue, "POCD_STOCK_BIND")
-	Log("stock binding setting = " .. tostring(okB and bind))
 end
 
 pcall(function()

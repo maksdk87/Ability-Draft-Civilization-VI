@@ -1,47 +1,53 @@
 # Ability Draft (Civilization VI)
 
-A multiplayer lobby draft for **Civilization VI: Gathering Storm**. Instead of picking a ready-made leader with
-their civilization, every player builds their own combination: a leader, a civilization and four unique items
-are picked separately, each from its own menu.
+A draft for **Civilization VI: Gathering Storm** — in multiplayer (LAN or internet), hot seat and single player.
+Instead of picking a ready-made leader with their civilization, every player builds their own combination:
+a **leader**, a **civilization** and four **unique items** are picked separately, each from its own menu.
 
-Version 0.1.3 · [changelog](CHANGELOG.md) · author: enjoymyragga ([github.com/maksdk87](https://github.com/maksdk87)) · license: MIT (see below)
+Version 0.2.0 · [changelog](CHANGELOG.md) · author: enjoymyragga ([github.com/maksdk87](https://github.com/maksdk87)) · license: MIT (see below)
 
 ## What it does
 
-- In the multiplayer lobby (LAN or internet) each player row has six menus: **leader**, **civilization**,
-  **unique district**, **unique building**, **unique improvement**, **unique unit**.
-- The leader brings only the leader ability, the civilization only the civilization ability; the picked unique
+- Menus for **leader**, **civilization**, **unique district**, **unique building**, **unique improvement** and **unique unit**.
+  The leader brings only the leader ability, the civilization only the civilization ability; the picked unique
   items become the player's own (the game itself handles costs, placement rules, the replaced base item,
   techs and civics, repairs and the Civilopedia).
 - Leaders are unique per game; civilizations and items may repeat between players.
 - Any menu can be **Random**: it is rolled when the player readies up and stays secret until the game starts.
-  The host rolls the AI slots too (also AI slots added after the host readied up) and, from 0.1.2, the menus of
-  players who have no draft menus (see below).
+  The host rolls the AI slots too (also AI slots added after the host readied up) and rolls the four items of
+  any player whose draft menus stayed "Random".
+- **Bans**: one "Bans" row after "List of leaders 2" on the Game Setup settings tab (label + "Choose" button) opens one window with six tabs (leaders, civilizations, districts, buildings,
+  improvements, units), each a checkbox list (like banning natural wonders). Checked = available. Banned
+  entries are removed from menus and excluded from random rolls. In multiplayer only the host can edit bans.
+- Leaders and civilizations from **BBG** and **BBG Expanded** (and other installed leader/civilization packs
+  present in the pool index) can be drafted; civilizations and items follow the current game database. Bolívar
+  always keeps Comandante General and BBG Austria always keeps Great Diplomat — these mechanics are not menu items.
 - An ability that names a district or building works with every district or building of that kind — a unique
   one or the one it replaces (Gaul's campus bonus works with a Seowon, Lincoln's industrial zone with a Hansa,
-  and so on).
+  and so on). Leader agenda abilities are also matched to the kind.
 - Korea and the Maya: the mine/farm bonus next to the Seowon/Observatory belongs to the civilization ability,
-  +1 for each adjacent district of the kind.
-- Game option **Stock binding** (off by default): unique items named in the ability of the leader or the
-  civilization stay with them in the draft (Kristina: Queen's Bibliotheque, Korea: Seowon). If both name an item
-  of the same type, the leader's item stays.
-- With **Better Balanced Starts (BBS)** the start positions follow the draft: sea-related picks pull the start to
-  the coast, the Open-Air Museum works like Sweden's "King of the North", Menelik keeps the hills preference and
-  Lady Six Sky keeps "away from the sea".
-- Lobby texts in all 12 languages of the game (English and Russian checked, the others are not reviewed by
-  native speakers yet).
+  +1 for each adjacent district of the kind. The Tolteca (Pochteca) Enclave governor point belongs to the
+  player with the enclave, not to every player in a Teotihuacan game.
+- Game option **Stock binding** has been removed.
+- Start biases from the draft work with **Better Balanced Starts (BBS)** and **Better Balanced Map (BBM)**
+  (the mod detects which algorithm is placing starts). Sea-related picks pull to the coast; the Open-Air Museum
+  acts like "King of the North"; Lady Six Sky has "away from the sea" and Maya keeps its own bias. With BBM,
+  naval units and Menelik's hills do not add extra start preferences and preferences set in BBM for civilizations
+  stay BBM's own.
+- Works alongside **Multiplayer Helper (MPH)**: Ability Draft does not replace the lobby screen, so MPH's
+  Mod Check button, map bans/votes and lobby controls stay visible and functional. Full integration with
+  MPH's tournament ban/pick phases is not guaranteed in this version.
+- Lobby and ban texts in all 12 languages of the game (English and Russian checked, others not reviewed by
+  native speakers).
 
 ## Requirements and limits
 
 - Gathering Storm rules only. With other rules the draft menus are hidden and the game starts as usual.
-- Multiplayer (LAN / internet) only. Single player and hot seat are not supported.
-- Up to 12 players (the multiplayer limit of the game).
-- Not compatible with **Multiplayer Helper** (both replace the staging room).
-- All players need the same version of the mod.
-- A player who got the mod by automatic download while joining a lobby sees the draft menus only after leaving the
-  lobby and joining it again (the game loads the lobby screen once and does not reload it for a mod downloaded on
-  the way in; no game restart needed). From 0.1.2 the host gets a chat note about such players, and if they stay,
-  their four items are rolled at random and they keep the civilization of their leader.
+- Up to 12 multiplayer players (14 draft bit slots exist in the database layer).
+- All players need the same version of the mod. Subscribe in the Workshop before joining a lobby when possible.
+- If the mod was downloaded automatically while joining a multiplayer lobby, draft menus appear after leaving
+  and rejoining the lobby (no game restart needed); players who stay without menus get their four items rolled
+  by the host at random.
 
 ## Installation
 
@@ -52,22 +58,32 @@ into
 Documents\My Games\Sid Meier's Civilization VI\Mods
 ```
 
-Subscribe before joining a lobby. The folder name and the mod id are kept from the prototype ("PoC Draft
-Transport"), so saves and subscriptions stay valid.
+If testing a local copy next to the Workshop subscription, disable the Workshop copy of Ability Draft in
+Additional Content (both have the same mod id). After changing mod files on disk, restart the game completely.
+
+The folder name and the mod id are kept from the prototype ("PoC Draft Transport"), so saves and subscriptions
+stay valid.
 
 ## How it works
 
-1. The lobby (`UI/StagingRoom.lua`, `Lua/PlayerSetupLogic.lua` — modified copies of the game's own files) adds the
-   five menus as player parameters; the leader menu is the game's own.
-2. When the launch countdown starts, the host writes every slot's pick numbers into the game settings as bits:
-   `POCD_S<slot>_<L|C|D|B|I|U>_B<bit> = 1`.
-3. For every such bit the `.modinfo` has a `ConfigurationValueMatches` criterion and a tiny `UpdateDatabase`
-   action (`Data/S/*.sql`, 476 files for 14 slots) that inserts one row into `POCD_SlotBits`.
-4. `Data/POCD_Apply.sql` turns the bits back into picks and swaps the traits; `Data/POCD_Abilities.sql` makes the
-   abilities work with the drafted items; `Data/POCD_StartBias.sql` and `Maps/Utility/MapEnums.lua` pass the draft
-   to BBS.
+1. **Lobby (`Lua/PlayerSetupLogic.lua`)**: our file is included by the game's (or MPH's) `StagingRoom.lua` and
+   `AdvancedSetup.lua`. It adds the five menus as player parameters and leader/civilization filters, and loads
+   `Lua/POCD_Bootstrap.lua`.
+2. **External UI layer (`UI/POCD_LobbyLayer.xml/.lua`, loaded dynamically via `LoadNewContext`)**:
+   `StagingRoom.lua` and `StagingRoom.xml` are **not replaced** — vanilla or MPH lobby runs with all its own
+   controls. `POCD_Bootstrap.lua` wraps a few global lobby functions (`GetPlayerEntry`, `UpdatePlayerEntry`,
+   `SetLocalReady`, `StartLaunchCountdown`) and `Network.LaunchGame`/`Network.HostGame`, and talks to our layer
+   over per-screen `LuaEvents` channels (`POCD_*_StagingRoom` / `POCD_*_AdvancedSetup`). The layer draws the
+   five menu buttons into player rows and hosts the picker, tooltips and the 6-tab ban window.
+3. **Picks to the database**: before launch the host resolves remaining Random picks and writes pick numbers
+   as bits `POCD_S<slot>_<L|C|D|B|I|U>_B<bit> = 1` in `GameConfiguration` (all-or-nothing per slot: a slot never
+   writes civilization/item bits without a leader bit). For every bit `.modinfo` has a `ConfigurationValueMatches`
+   criterion and a tiny `UpdateDatabase` action (`Data/S/*.sql`) that inserts one row into `POCD_SlotBits`.
+4. **Gameplay SQL**: `Data/POCD_Apply.sql` turns bits into traits and applies leader/civilization mechanics;
+   `Data/POCD_Abilities.sql` makes abilities work with drafted items; `Data/POCD_StartBias.sql` and
+   `Maps/Utility/MapEnums.lua` hook BBS (`__FindBias`, `IsTundraCiv`) and BBM (`CivilizationAssignSpawn.GetBiases`).
 
-Nothing is changed in a game without the draft (all changes depend on the drafted slots).
+Nothing is changed in a game without the draft (all changes depend on drafted slots).
 
 ## Repository layout
 
@@ -76,18 +92,25 @@ Nothing is changed in a game without the draft (all changes depend on the drafte
 | `PoC_DraftTransport/` | the mod, exactly as it is uploaded to the Workshop |
 | `tools/build_mod.py` | generator of the per-slot files (see below) |
 | `CHANGELOG.md` | changes by version |
+| `AbilityDraft_0.2.0_change_notes.txt` | Steam Workshop change summary for 0.2.0 |
 
 ## Generator (`tools/build_mod.py`)
 
 Regenerates only the generated parts of the mod: `Data/S/*.sql`, the `C_POCD_S*` criteria, `A_POCD_S*` actions and
 the `Data/S/` file list in the `.modinfo`, the pick index (`POCD_Index`) in `Data/POCD_Schema.sql` and
 `Config/POCD_Config.sql`, the bits per menu and the number of slots. Everything else in the `.modinfo` is edited by
-hand. Needed when the item pool, the number of slots or the load criteria change.
+hand.
+
+With `--pool-db` it keeps the existing `POCD_Index` numbers and appends new pool entities at the end of their
+category (indices do not shift). Item categories are read from the gameplay tables (`Districts`, `Buildings`,
+`Improvements`, `Units`), not from name prefixes. Run `--pool-db` against a database generated with the mod pool
+you want as the union (for 0.2.0 the index is the union of vanilla GS and BBG + BBG Expanded: 89 leaders,
+57 civilizations, 19 districts, 20 buildings, 26 improvements, 71 units).
 
 ```
 python tools/build_mod.py PoC_DraftTransport --check          # report what would change
 python tools/build_mod.py PoC_DraftTransport                  # keep the index, regenerate the rest
-python tools/build_mod.py PoC_DraftTransport --pool-db DebugConfiguration.sqlite   # rebuild the index from a game database
+python tools/build_mod.py PoC_DraftTransport --pool-db DebugConfiguration.sqlite --gameplay-db DebugGameplay.sqlite
 ```
 
 ## Bug reports
@@ -97,7 +120,8 @@ Please use the discussion [**Ability Draft Bugs**](https://github.com/maksdk87/A
 - the logs from `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VI\Logs`: `Lua.log`, `Database.log`,
   `Modding.log` (they are overwritten at every game start, so copy them right after the problem);
 - the list of enabled mods, the map type and size, the number of players;
-- the picks of the affected player and what you expected to happen.
+- the picks of the affected player and what you expected to happen. In `Lua.log` look for lines with
+  `[POCD]` (`LoadNewContext`, `Layer`, `POCD_SB`).
 
 ## Credits
 
@@ -110,26 +134,28 @@ Thanks to:
 - Cisco and D. / Jack The Narrator — Multiplayer Helper;
 - Lee "LeeS" Shipp — Civilization 6 Modding Guide;
 - the editors of the Civilization Wiki (Fandom);
-- Firaxis Games, whose own lobby scripts this lobby is built on.
+- Firaxis Games.
 
-Made with the help of Claude Opus 5.5 by Anthropic (model `claude-opus-5-5`), effort: Extra.
+Initial releases made with the help of Claude Opus 5.5 by Anthropic; 0.2.0 built with Kimi Code.
 
 ## License
 
 The mod's own code is under the MIT license (see `LICENSE`).
-`UI/StagingRoom.lua`, `UI/StagingRoom.xml`, `Lua/PlayerSetupLogic.lua` and `Maps/Utility/MapEnums.lua` are modified
-copies of Civilization VI files; those parts remain the property of Firaxis Games / 2K and are not covered by the
-MIT license. Civilization, Firaxis and 2K are trademarks of their respective owners.
+`Lua/PlayerSetupLogic.lua` and `Maps/Utility/MapEnums.lua` are modified copies of Civilization VI files;
+those parts remain the property of Firaxis Games / 2K and are not covered by the MIT license. Civilization,
+Firaxis and 2K are trademarks of their respective owners.
 
 ---
 
 ## Кратко на русском
 
-Драфт для сетевого лобби Civilization VI: Gathering Storm. Каждый игрок отдельно выбирает лидера, цивилизацию,
-уникальные район, здание, улучшение и юнит; лидер даёт только свою способность, цивилизация — только свою. Любое
-меню может быть тайным «Случайным». Настройка «Стоковая привязка» закрепляет объекты, названные в способностях.
-С BBS стартовые позиции учитывают драфт. Только GS, только сетевая игра, до 12 игроков, несовместим с Multiplayer
-Helper. Установка — подписка в Мастерской до входа в лобби или папка `PoC_DraftTransport` в
-`Документы\My Games\Sid Meier's Civilization VI\Mods`. Если мод скачался автоматически при входе в лобби, меню драфта
-появятся после выхода из лобби и повторного входа (перезапуск игры не нужен). Изменения — в [CHANGELOG.md](CHANGELOG.md). Ошибки — в теме [«Ability Draft Bugs»](https://github.com/maksdk87/Ability-Draft-Civilization-VI/discussions/1), с файлами `Lua.log`, `Database.log`,
-`Modding.log`.
+Драфт для Civilization VI: Gathering Storm — в сетевой игре (LAN / интернет), хотсите и одиночной игре. Лидер,
+цивилизация и 4 уникальных объекта выбираются отдельно; лидер даёт только способность лидера, цивилизация — только
+свою. Есть тайный «Случайный» бросок при нажатии «Готов» и меню банов: одна кнопка открывает окно с 6 вкладками
+(лидеры, цивилизации, районы, здания, улучшения, юниты) и галочками доступности. «Стоковая привязка» убрана;
+Боливар всегда получает главнокомандующего, Австрия (BBG Expanded) — великого дипломата. Пул поддерживает лидеров,
+цивилизации и объекты BBG и BBG Expanded; предпочтения старта работают и с BBS, и с BBM. Мод не заменяет экран лобби:
+меню драфта работают рядом с кнопками Multiplayer Helper (полная связка с турнирным баном/пиком MPH в этой версии
+не гарантируется). Только правила GS. Установка — подписка в Мастерской или папка `PoC_DraftTransport` в
+`Документы\My Games\Sid Meier's Civilization VI\Mods` (при тесте локальной копии отключите подписанную в Мастерской,
+т.к. id совпадает). Изменения — в [CHANGELOG.md](CHANGELOG.md), ошибки — в [Ability Draft Bugs](https://github.com/maksdk87/Ability-Draft-Civilization-VI/discussions/1).

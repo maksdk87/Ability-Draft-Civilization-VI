@@ -1,0 +1,22 @@
+Ability Draft 0.2.0
+
+Added
+- Draft in single player (main Create Game and Advanced Setup) and hot seat, alongside multiplayer.
+- In-game viewer of met players' draft picks: round button in player colors under a player's stats opens a list of picks; click a row to read leader/civilization abilities and item descriptions in an auto-sized box.
+- One "Bans" row after "List of leaders 2" on the Game Setup tab opens 6 checkbox tabs; only the host edits bans in multiplayer.
+- BBG and BBG Expanded leaders, civilizations and items in menus, random rolls and bans (Bolivar's Comandante General and Austria's Great Diplomat stay their mechanics).
+- Runs inside Multiplayer Helper's lobby alongside its buttons.
+
+Changed
+- Stock binding removed.
+- Start biases work with BBS and BBM (sea units do not pull starts to the coast in BBM; Menelik's hills not added there); Maya and Lady Six Sky keep "away from the sea".
+- Uniform draft button size and spacing; ban tabs show available (unbanned) counts.
+
+Fixed
+- Start failure with BBG 7.5.1 + BBG Expanded 2.1 and map crash on missing reef feature constant.
+- BBM falling back to Firaxis starts because of secondary coastal draft rules.
+- Missing, inactive or drifting draft buttons in single player and multiplayer.
+- Spearthrower Owl's trade route and enclave production bonuses not tied to her leader ability; enclave governor point now goes only to its owner.
+- Long stutter on pressing Ready and local random picks occasionally missing from pre-launch bits.
+
+Changelog: https://github.com/maksdk87/Ability-Draft-Civilization-VI/blob/main/CHANGELOG.md

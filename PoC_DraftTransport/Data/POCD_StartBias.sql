@@ -1,9 +1,7 @@
--- POCD v27.5: start biases from the draft picks, for BBS (Better Balanced Starts).
--- By default every player keeps the standard biases of the civilization in the slot (BBS reads them
--- by civilization as usual). Picks tied to the sea add a coastal bias for that player only;
--- the Open-Air Museum adds BBS's "King of the North"; Lady Six Sky brings BBS's "away from the sea"
--- (taken from the Maya civilization) and Menelik brings the hills (taken from Ethiopia). The map generator reads POCD_SlotBias through the hook in
--- Maps/Utility/MapEnums.lua (only when BBS is active).
+-- POCD 0.2.0: start biases from the draft picks, for BBS and BBM (read via POCD_SlotBias
+-- through hooks in Maps/Utility/MapEnums.lua; BBS reads them by civilization as usual).
+-- Lady Six Sky brings "away from the sea" as a leader rule; Maya keeps its own standard bias.
+-- Menelik's hills are used for BBS only (Origin/Rule filters in MapEnums.lua handle BBM).
 -- Tier: 1-2 = mandatory, 3-5 = secondary (as in BBS). When a player gets the same bias twice,
 -- the strongest tier (smallest number) is kept.
 -- Mode: ADD = add (or strengthen) a bias; DROP = remove a standard bias of the civilization;
@@ -35,7 +33,8 @@ CREATE TABLE IF NOT EXISTS POCD_SlotBias (
 	BiasType TEXT NOT NULL,
 	TargetType TEXT,
 	Tier INTEGER NOT NULL,
-	Source TEXT NOT NULL
+	Source TEXT NOT NULL,
+	Origin TEXT NOT NULL DEFAULT 'RULE'	-- 'CIV_EDIT' (POCD_CivBiasEdits, BBS only) or 'RULE' (POCD_BiasRules)
 );
 
 INSERT OR REPLACE INTO POCD_BiasRules (ItemType, BiasType, TargetType, Tier) VALUES
@@ -83,8 +82,6 @@ INSERT OR REPLACE INTO POCD_BiasRules (ItemType, BiasType, TargetType, Tier) VAL
 ('UNIT_GERMAN_UBOAT',				'TERRAINS', 'TERRAIN_COAST', 5);
 
 INSERT OR REPLACE INTO POCD_CivBiasEdits (CivilizationType, Mode, BiasType, TargetType, Tier) VALUES
--- "away from the sea" belongs to Lady Six Sky now, not to the Maya civilization
-('CIVILIZATION_MAYA',		'DROP',	'CUSTOM_HYDROPHOBIC',	'',						0),
 -- Ethiopia: four kinds of hills at tier 2 can never all be met (BBS finds no start); the hills
 -- belong to Menelik now (BBG keeps grass and plains hills at tier 3 for Ethiopia)
 ('CIVILIZATION_ETHIOPIA',	'DROP',	'TERRAINS',				'TERRAIN_TUNDRA_HILLS',	0),
@@ -99,20 +96,20 @@ INSERT OR REPLACE INTO POCD_CivBiasEdits (CivilizationType, Mode, BiasType, Targ
 ('CIVILIZATION_SCYTHIA',	'ADD',	'RESOURCES',			'RESOURCE_CATTLE',		4);
 
 -- per slot: edits of the slot's civilization, then rules matched by the picked leader, civilization and items
-INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source)
-SELECT c.Slot, e.Mode, e.BiasType, NULLIF(e.TargetType, ''), e.Tier, e.CivilizationType
+INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source, Origin)
+SELECT c.Slot, e.Mode, e.BiasType, NULLIF(e.TargetType, ''), e.Tier, e.CivilizationType, 'CIV_EDIT'
 FROM POCD_SlotCivs c JOIN POCD_CivBiasEdits e ON e.CivilizationType = c.CivilizationType;
 
-INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source)
-SELECT s.Slot, 'ADD', r.BiasType, NULLIF(r.TargetType, ''), r.Tier, r.ItemType
+INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source, Origin)
+SELECT s.Slot, 'ADD', r.BiasType, NULLIF(r.TargetType, ''), r.Tier, r.ItemType, 'RULE'
 FROM POCD_Slots s JOIN POCD_BiasRules r ON r.ItemType = s.LeaderType;
 
-INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source)
-SELECT c.Slot, 'ADD', r.BiasType, NULLIF(r.TargetType, ''), r.Tier, r.ItemType
+INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source, Origin)
+SELECT c.Slot, 'ADD', r.BiasType, NULLIF(r.TargetType, ''), r.Tier, r.ItemType, 'RULE'
 FROM POCD_SlotCivs c JOIN POCD_BiasRules r ON r.ItemType = c.CivilizationType;
 
-INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source)
-SELECT i.Slot, 'ADD', r.BiasType, NULLIF(r.TargetType, ''), r.Tier, r.ItemType
+INSERT INTO POCD_SlotBias (Slot, Mode, BiasType, TargetType, Tier, Source, Origin)
+SELECT i.Slot, 'ADD', r.BiasType, NULLIF(r.TargetType, ''), r.Tier, r.ItemType, 'RULE'
 FROM POCD_SlotItems i JOIN POCD_BiasRules r ON r.ItemType = i.ItemType;
 
 INSERT OR IGNORE INTO POCD_Hits (Name) VALUES ('startbias_done');

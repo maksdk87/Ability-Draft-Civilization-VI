@@ -5,6 +5,7 @@ include( "InstanceManager" );
 include( "GameSetupLogic" );
 include( "SupportFunctions" );
 include( "Civ6Common" ); --GetLeaderUniqueTraits
+include( "POCD_Common" );
 
 g_PlayerParameters = {};
 local m_currentInfo = {											--m_currentInfo is a duplicate of the data which is currently selected for the local player
@@ -49,124 +50,10 @@ function Player_ReadParameterValues(o, parameter)
 	end
 end
 
-
--------------------------------------------------------------------------------
--- POCD v20 draft lobby: helpers (lookups in the Configuration database, player values)
--------------------------------------------------------------------------------
-local function PocdLog(msg)
-	print("[POCD][Lobby] " .. tostring(msg));
-end
-
-local function PocdQuery(sql, ...)
-	local ok, rows = pcall(DB.ConfigurationQuery, sql, ...);
-	if ok and rows then return rows; end
-	return {};
-end
-
-local function PocdQueryOne(sql, ...)
-	local rows = PocdQuery(sql, ...);
-	return rows[1];
-end
-
-local function PocdGetPlayerValue(playerConfig, key)
-	if playerConfig == nil then return nil; end
-	local ok, v = pcall(function() return playerConfig:GetValue(key); end);
-	if ok then return v; end
-	return nil;
-end
-
--- civilization picked in the player's civilization menu (nil while random or unset)
-function PocdChosenCiv(playerConfig)
-	if not PocdDraftActive() then return nil; end	-- 0.1.1: a value left from a draft setup is ignored
-	local civ = PocdGetPlayerValue(playerConfig, "POCD_CIV");
-	if type(civ) == "string" and civ ~= "" and civ ~= "RANDOM" then return civ; end
-	return nil;
-end
-
--- Menus whose "Random" was resolved when the player readied up. The result stays secret
--- until the game starts: these menus keep showing "Random" to everybody.
--- Stored in the player's settings as letters: L C D B I U.
-function PocdHiddenCats(playerConfig)
-	local s = PocdGetPlayerValue(playerConfig, "POCD_HIDDEN");
-	if type(s) ~= "string" then return ""; end
-	return s;
-end
-
-function PocdIsHidden(playerId, cat)
-	local s = PocdHiddenCats(PlayerConfigurations[playerId]);
-	return s ~= "" and string.find(s, cat, 1, true) ~= nil;
-end
-
--- civilization that may be shown for this player (nil while random or secret)
-function PocdVisibleCiv(playerConfig)
-	if string.find(PocdHiddenCats(playerConfig), "C", 1, true) then return nil; end
-	return PocdChosenCiv(playerConfig);
-end
-
--- the civilization menu also sets the civilization the game gives the player;
--- while it is random the leader's own civilization is shown
-function PocdWriteCivConfig(o)
-	local playerConfig = PlayerConfigurations[o.PlayerId];
-	if playerConfig == nil then return; end
-	local civ = PocdChosenCiv(playerConfig);
-	if civ == nil then
-		local leader = playerConfig:GetLeaderTypeName();
-		if type(leader) == "string" then
-			local domain = PocdGetPlayerValue(playerConfig, "LEADER_VALUE_DOMAIN") or PocdGetPlayerValue(playerConfig, "LEADER_DOMAIN");
-			local r = PocdQueryOne("SELECT CivilizationType FROM Players WHERE Domain = ? AND LeaderType = ? LIMIT 1", domain, leader)
-				or PocdQueryOne("SELECT CivilizationType FROM Players WHERE LeaderType = ? ORDER BY CASE Domain WHEN 'Players:Expansion2_Players' THEN 0 ELSE 1 END LIMIT 1", leader);
-			civ = r and r.CivilizationType;
-		end
-	end
-	o:Config_Write("Player", "CIVILIZATION_TYPE_NAME", civ);
-	o:Config_Write("Player", "CIVILIZATION_TYPE_ID", civ and DB.MakeHash(civ) or nil);
-	PocdLog("player " .. tostring(o.PlayerId) .. " civilization = " .. tostring(civ));
-end
-
--- Leader menu filter: only leaders are unique in the draft.
--- Civilizations may repeat, so the game's duplicate-civilization mark is lifted.
--- Personas of one person are different leaders (Victoria and Victoria "Age of Steam",
--- Eleanor of England and Eleanor of France): the game's persona mark is lifted too (v23).
--- A leader held by another player is always marked as taken.
-function PocdPlayer_FilterValues(o, parameter, values)
-	local out = SetupParameters.Parameter_FilterValues(o, parameter, values);
-	if parameter.ParameterId ~= "PlayerLeader" or type(out) ~= "table" or not PocdDraftActive() then return out; end
-	local used = {};
-	for _, pid in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-		if pid ~= o.PlayerId then
-			local cfg = PlayerConfigurations[pid];
-			local l = cfg and cfg:GetLeaderTypeName();
-			if type(l) == "string" then used[l] = true; end
-		end
-	end
-	local result = {};
-	for _, v in ipairs(out) do
-		local nv = v;
-		if v.Invalid and (v.InvalidReason == "LOC_SETUP_ERROR_NO_DUPLICATE_CIVILIZATIONS"
-				or v.InvalidReason == "LOC_SETUP_ERROR_NO_DUPLICATE_LEADERS") then
-			nv = {};
-			for k, x in pairs(v) do nv[k] = x; end
-			nv.Invalid = nil;
-			nv.InvalidReason = nil;
-		end
-		if not nv.Invalid and used[nv.Value] then
-			local c = {};
-			for k, x in pairs(nv) do c[k] = x; end
-			c.Invalid = true;
-			c.InvalidReason = "LOC_SETUP_ERROR_NO_DUPLICATE_LEADERS";
-			nv = c;
-		end
-		table.insert(result, nv);
-	end
-	return result;
-end
-
 function Player_WriteParameterValues(o, parameter)
 
-	-- This is a hack.  Right now changing a player's leader requires many explicit calls in a specific order.
-	-- Ultimately, this *should* be a matter of setting a single key that represents the player.
-	-- This was pulled from PlayerSetupLogic.
-	if(parameter.ParameterId == "PlayerLeader" and o:Config_CanWriteParameter(parameter)) then	
+	-- POCD: leader write uses the game's calls; batch writes broadcast once per slot.
+	if(parameter.ParameterId == "PlayerLeader" and o:Config_CanWriteParameter(parameter)) then
 		local playerConfig = PlayerConfigurations[o.PlayerId];
 		if(playerConfig) then
 			if(parameter.Value ~= nil) then
@@ -185,10 +72,7 @@ function Player_WriteParameterValues(o, parameter)
 					playerConfig:SetLeaderRandomPoolID(LeaderRandomPoolTypes.LEADER_RANDOM_POOL_2);
 				else
 					local leaderType:string = parameter.Value.Value;
-
 					playerConfig:SetLeaderName(parameter.Value.RawName or parameter.Value.Name);
-
-
 					playerConfig:SetLeaderTypeName(leaderType);
 				end
 			else
@@ -196,19 +80,17 @@ function Player_WriteParameterValues(o, parameter)
 				playerConfig:SetLeaderTypeName(nil);
 			end
 
-			o:Config_WriteAuxParameterValues(parameter);					
-			
-			if not g_PocdBatchWrite then Network.BroadcastPlayerInfo(o.PlayerId); end	-- POCD: rolling randoms broadcasts once per slot
+			o:Config_WriteAuxParameterValues(parameter);
+			if not g_PocdBatchWrite and Network.IsInSession() then Network.BroadcastPlayerInfo(o.PlayerId); end
 			return true;
 		end
 	else
 		local result = SetupParameters.Config_WriteParameterValues(o, parameter);
-		-- POCD: the civilization menu also sets the player's civilization
 		if(result and o.PlayerId ~= nil and parameter.ParameterId == "PocdCiv") then
 			PocdWriteCivConfig(o);
 		end
-		if(result and o.PlayerId ~= nil) then
-			if not g_PocdBatchWrite then Network.BroadcastPlayerInfo(o.PlayerId); end	-- POCD: rolling randoms broadcasts once per slot
+		if(result and o.PlayerId ~= nil and not g_PocdBatchWrite and Network.IsInSession()) then
+			Network.BroadcastPlayerInfo(o.PlayerId);
 		end
 		return result;
 	end
@@ -255,7 +137,7 @@ function CreatePlayerParameters(playerId, bHeadless)
 	-- In the future, I hope this can be more like the GameSetup and allow for unique player parameters to be created.
 	parameters.Config_ReadParameterValues = Player_ReadParameterValues;
 	parameters.Config_WriteParameterValues = Player_WriteParameterValues;
-	-- POCD: only leaders are unique in the draft
+	-- POCD: leader uniqueness, bans and pool filter
 	parameters.Parameter_FilterValues = PocdPlayer_FilterValues;
 
 
@@ -956,7 +838,7 @@ function SetUniqueCivLeaderData(info:table, tooltipControls:table)
 		leaderAbility.Icon:SetIcon(info.LeaderIcon);
 		leaderAbility.Header:SetText(Locale.ToUpper(Locale.Lookup(info.LeaderAbility.Name)));
 		leaderAbility.Description:LocalizeAndSetText(info.LeaderAbility.Description);
-		hasTooltipInfo = true;	-- POCD: the leader flyout shows only the leader ability
+		hasTooltipInfo = true;
 	end
 	
 	-- Set Civ unique data
@@ -1594,50 +1476,22 @@ function GameSetup_ConfigurationChanged()
 	GameSetup_RefreshParameters();
 end
 
+
 -------------------------------------------------------------------------------
--- POCD v20 draft lobby
--- Six menus per player: the game's own leader setting (PlayerLeader) and five player
--- settings added by the mod (POCD_CIV, POCD_UD, POCD_UB, POCD_UI, POCD_UU).
--- Each player changes only their own menus (the host also the AI ones); the game
--- sends the values to everybody. Right before the game starts the host turns them into
--- bits in the game settings (POCD_S<slot>_<cat>_B<bit>), which the conditional database
--- actions read at load. The staging room draws the menus (UI/StagingRoom.lua).
+-- POCD 0.2.0: draft display helpers (leader crest/flyout reflects drafted civ/leader)
 -------------------------------------------------------------------------------
-
-function PocdLobbyLog(msg)
-	PocdLog(msg);
-end
-
--- civilization picked by the player who holds this leader (leaders are unique in the draft)
-function PocdCivForLeader(leader_type)
-	if leader_type == nil then return nil, nil; end
-	local civ, holder = nil, nil;
-	pcall(function()
-		for _, pid in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-			local cfg = PlayerConfigurations[pid];
-			if holder == nil and cfg ~= nil and cfg:GetLeaderTypeName() == leader_type then
-				holder = cfg;
-				civ = PocdChosenCiv(cfg);
-			end
-		end
-	end);
-	return civ, holder;
-end
-
--- the game gives the player the picked civilization (the leader's own one while random)
+local _PocdCivIcons = {};
 local PocdBase_GetPlayerCivilization = GetPlayerCivilization;
 function GetPlayerCivilization(domain, leader_type)
-	local civ = PocdCivForLeader(leader_type);
+	local civ = PocdLeaderCivFor(leader_type);
 	if civ ~= nil then return civ; end
 	return PocdBase_GetPlayerCivilization(domain, leader_type);
 end
 
--- the slot's crest shows the picked civilization (unknown while it is random or secret)
-local _PocdCivIcons = {};
 local PocdBase_GetPlayerIcons = GetPlayerIcons;
 function GetPlayerIcons(domain, leader_type)
 	local icons = PocdBase_GetPlayerIcons(domain, leader_type);
-	local _, holder = PocdCivForLeader(leader_type);
+	local _, holder = PocdLeaderCivFor(leader_type);
 	if icons == nil or holder == nil then return icons; end
 	local copy = {};
 	for k, v in pairs(icons) do copy[k] = v; end
@@ -1645,8 +1499,8 @@ function GetPlayerIcons(domain, leader_type)
 	if civ ~= nil then
 		local civIcon = _PocdCivIcons[civ];
 		if civIcon == nil then
-			local row = PocdQueryOne("SELECT CivilizationIcon FROM Players WHERE CivilizationType = ? ORDER BY CASE Domain WHEN 'Players:Expansion2_Players' THEN 0 ELSE 1 END LIMIT 1", civ);
-			civIcon = (row and row.CivilizationIcon) or false;
+			local r = PocdQueryConfigOne("SELECT CivilizationIcon FROM Players WHERE CivilizationType = ? ORDER BY CASE Domain WHEN 'Players:Expansion2_Players' THEN 0 ELSE 1 END LIMIT 1", civ);
+			civIcon = (r and r.CivilizationIcon) or false;
 			_PocdCivIcons[civ] = civIcon;
 		end
 		if civIcon then copy.CivIcon = civIcon; end
@@ -1656,734 +1510,15 @@ function GetPlayerIcons(domain, leader_type)
 	return copy;
 end
 
--- a leader brings only the leader ability: the leader flyout shows nothing else
 local PocdBase_GetPlayerInfo = GetPlayerInfo;
 function GetPlayerInfo(domain, leader_type, ...)
 	local info = PocdBase_GetPlayerInfo(domain, leader_type, ...);
-	if info == nil or info.LeaderAbility == nil then return info; end
-	local copy = {};
-	for k, v in pairs(info) do copy[k] = v; end
-	copy.CivilizationAbility = nil;
-	copy.Uniques = {};
-	return copy;
-end
-
--------------------------------------------------------------------------------
--- Menus
--------------------------------------------------------------------------------
-POCD_MENUS = {
-	{ ParameterId = "PocdCiv",         Key = "POCD_CIV", Cat = "C", Control = "PocdCivButton", Icon = "PocdCivIcon", Header = "PocdHeaderCiv", Random = "LOC_POCD_RANDOM_CIV" },
-	{ ParameterId = "PocdDistrict",    Key = "POCD_UD",  Cat = "D", Control = "PocdUDButton",  Icon = "PocdUDIcon",  Header = "PocdHeaderUD",  Random = "LOC_POCD_RANDOM_DISTRICT" },
-	{ ParameterId = "PocdBuilding",    Key = "POCD_UB",  Cat = "B", Control = "PocdUBButton",  Icon = "PocdUBIcon",  Header = "PocdHeaderUB",  Random = "LOC_POCD_RANDOM_BUILDING" },
-	{ ParameterId = "PocdImprovement", Key = "POCD_UI",  Cat = "I", Control = "PocdUIButton",  Icon = "PocdUIIcon",  Header = "PocdHeaderUI",  Random = "LOC_POCD_RANDOM_IMPROVEMENT" },
-	{ ParameterId = "PocdUnit",        Key = "POCD_UU",  Cat = "U", Control = "PocdUUButton",  Icon = "PocdUUIcon",  Header = "PocdHeaderUU",  Random = "LOC_POCD_RANDOM_UNIT" },
-};
-
-function PocdIsRandomValue(val)
-	return val == "RANDOM" or val == "RANDOM_POOL1" or val == "RANDOM_POOL2";
-end
-
--- caption, icon and flyout data of one menu value
-local _PocdInfoCache = {};
-function PocdValueInfo(cat, v)
-	if v == nil then return nil; end
-	local key = cat .. "|" .. tostring(v.Value);
-	local info = _PocdInfoCache[key];
-	if info ~= nil then return info; end
-	info = { Caption = v.Name or tostring(v.Value), Icon = v.Icon or "ICON_CIVILIZATION_UNKNOWN" };
-	if PocdIsRandomValue(v.Value) then
-		info.Random = true;
-		info.Icon = "ICON_CIVILIZATION_UNKNOWN";
-	elseif cat == "C" then
-		local r = PocdQueryOne("SELECT CivilizationName, CivilizationIcon, CivilizationAbilityName, CivilizationAbilityDescription, CivilizationAbilityIcon, PlayerColor FROM Players WHERE CivilizationType = ? ORDER BY CASE Domain WHEN 'Players:Expansion2_Players' THEN 0 ELSE 1 END LIMIT 1", v.Value);
-		if r ~= nil then
-			info.Icon = r.CivilizationIcon or info.Icon;
-			info.Tip = {
-				CivilizationName = r.CivilizationName,
-				CivilizationIcon = r.CivilizationIcon,
-				PlayerColor = r.PlayerColor,
-				CivilizationAbility = { Name = r.CivilizationAbilityName, Description = r.CivilizationAbilityDescription, Icon = r.CivilizationAbilityIcon },
-				Uniques = {},
-			};
-		end
-	else
-		info.Tip = {
-			CivilizationName = "POCD_ITEM",
-			Uniques = { { Name = v.RawName or v.Name, Description = v.RawDescription or "", Icon = info.Icon, SortIndex = 0 } },
-		};
+	if type(info) == "table" and leader_type ~= "RANDOM" and leader_type ~= "RANDOM_POOL1" and leader_type ~= "RANDOM_POOL2" then
+		info.CivilizationAbility = nil;
+		info.Uniques = {};
+		info.PocdOnlyLeader = true;
 	end
-	_PocdInfoCache[key] = info;
 	return info;
 end
 
--------------------------------------------------------------------------------
--- "Random": resolved when a player readies up (the host also does its AI slots).
--- The result is kept secret (POCD_HIDDEN) and undone when the player un-readies.
--------------------------------------------------------------------------------
-local POCD_RANDOMIZABLE = {
-	{ ParameterId = "PlayerLeader",    Cat = "L" },
-	{ ParameterId = "PocdCiv",         Cat = "C" },
-	{ ParameterId = "PocdDistrict",    Cat = "D" },
-	{ ParameterId = "PocdBuilding",    Cat = "B" },
-	{ ParameterId = "PocdImprovement", Cat = "I" },
-	{ ParameterId = "PocdUnit",        Cat = "U" },
-};
-
-local _pocdSeeded = false;
-local function PocdRandom(n)
-	if not _pocdSeeded then
-		_pocdSeeded = true;
-		local seed = 0;
-		pcall(function() seed = seed + (GameConfiguration.GetValue("GAME_SYNC_RANDOM_SEED") or 0); end);
-		pcall(function() seed = seed + os.time(); end);
-		pcall(function() seed = seed + math.floor((Automation and Automation.GetTime and Automation.GetTime() or 0) * 1000); end);
-		pcall(function() seed = seed + (Network.GetLocalPlayerID() or 0) * 7919; end);
-		pcall(function() math.randomseed(seed % 2147483647); end);
-		math.random(); math.random();
-	end
-	return math.random(1, n);
-end
-
-local _pocdIndex = nil;
-function PocdIndexOf(cat, entity)
-	if entity == nil then return nil; end
-	if _pocdIndex == nil then
-		_pocdIndex = {};
-		for _, r in ipairs(PocdQuery("SELECT Cat, Idx, Entity FROM POCD_Index")) do
-			_pocdIndex[r.Cat .. "|" .. r.Entity] = r.Idx;
-		end
-	end
-	return _pocdIndex[cat .. "|" .. tostring(entity)];
-end
-
-local function PocdIsMajorSlot(cfg)
-	if cfg == nil or cfg:GetCivilizationLevelTypeID() ~= CivilizationLevelTypes.CIVILIZATION_LEVEL_FULL_CIV then return false; end
-	local status = cfg:GetSlotStatus();
-	return status == SlotStatus.SS_TAKEN or status == SlotStatus.SS_COMPUTER;
-end
-
--- Random leaders are rolled on each player's own computer, possibly at the same moment.
--- So that two players never roll the same leader, every computer rolls only from its own
--- share of the leaders (leader number + game seed, modulo the number of human players).
-local function PocdLeaderShare()
-	local humans = {};
-	for _, id in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-		local cfg = PlayerConfigurations[id];
-		if cfg ~= nil and cfg:GetSlotStatus() == SlotStatus.SS_TAKEN then table.insert(humans, id); end
-	end
-	table.sort(humans);
-	local count = #humans;
-	if count <= 1 or GameConfiguration.IsHotseat() then return function() return true; end; end
-	local localId = Network.GetLocalPlayerID();
-	local rank = 0;
-	for i, id in ipairs(humans) do if id == localId then rank = i - 1; end end
-	local shift = 0;
-	pcall(function() shift = math.abs(math.floor(GameConfiguration.GetValue("GAME_SYNC_RANDOM_SEED") or 0)); end);
-	return function(idx)
-		if idx == nil then return false; end
-		return ((idx + shift) % count) == rank;
-	end
-end
-
--- One value written straight to the settings: no refresh and no broadcast per value
--- (Player_WriteParameterValues skips its broadcast while g_PocdBatchWrite is set).
--- The callers broadcast once per slot and refresh the lobby once at the end.
-g_PocdBatchWrite = false;
-local function PocdWriteValue(parameters, p, v)
-	p.Value = v;
-	return parameters:Config_WriteParameterValues(p);
-end
-
--------------------------------------------------------------------------------
--- Stock binding (game setting POCD_STOCK_BIND, v23).
--- When it is on, the unique items named in the ability descriptions of the player's leader
--- and civilization (table POCD_Locks) are put into the item menus and the menus are locked
--- until the player picks another leader or civilization. A leader's item wins over the
--- civilization's item of the same type. Player settings:
---   POCD_LOCKED     letters of the locked menus (D B I U)
---   POCD_LOCK_PREV  what the player had in those menus before ("D=DISTRICT_HANSA;B=RANDOM"),
---                   given back when the lock goes away
--------------------------------------------------------------------------------
-local POCD_ITEM_CATS = { "D", "B", "I", "U" };
-local POCD_ITEM_PARAMS = { D = "PocdDistrict", B = "PocdBuilding", I = "PocdImprovement", U = "PocdUnit" };
-
-function PocdStockBindOn()
-	local ok, v = pcall(GameConfiguration.GetValue, "POCD_STOCK_BIND");
-	return ok and (v == true or v == 1);
-end
-
-local _pocdLockRows = nil;
-local function PocdLockRows()
-	if _pocdLockRows == nil then
-		_pocdLockRows = {};
-		for _, r in ipairs(PocdQuery("SELECT Owner, Cat, ItemType FROM POCD_Locks")) do
-			_pocdLockRows[r.Owner] = _pocdLockRows[r.Owner] or {};
-			_pocdLockRows[r.Owner][r.Cat] = r.ItemType;
-		end
-	end
-	return _pocdLockRows;
-end
-
--- locked menus of a leader + civilization: { D = { Item = ..., Owner = ..., Kind = "L"/"C" }, ... }
-function PocdLocksFor(leader, civ)
-	local out = {};
-	if not PocdStockBindOn() then return out; end
-	local rows = PocdLockRows();
-	if civ ~= nil and rows[civ] ~= nil then
-		for cat, item in pairs(rows[civ]) do out[cat] = { Item = item, Owner = civ, Kind = "C" }; end
-	end
-	if leader ~= nil and rows[leader] ~= nil then
-		for cat, item in pairs(rows[leader]) do out[cat] = { Item = item, Owner = leader, Kind = "L" }; end
-	end
-	return out;
-end
-
-function PocdLockedCats(playerConfig)
-	local s = PocdGetPlayerValue(playerConfig, "POCD_LOCKED");
-	if type(s) ~= "string" then return ""; end
-	return s;
-end
-
-function PocdIsLocked(playerId, cat)
-	local s = PocdLockedCats(PlayerConfigurations[playerId]);
-	return s ~= "" and string.find(s, cat, 1, true) ~= nil;
-end
-
--- the line for the flyout of a locked menu ("Locked by the ability ... (owner)"), nil if not locked
-function PocdLockNote(playerId, cat)
-	if not PocdIsLocked(playerId, cat) then return nil; end
-	local cfg = PlayerConfigurations[playerId];
-	local leader = cfg and cfg:GetLeaderTypeName();
-	local lock = PocdLocksFor(type(leader) == "string" and leader or nil, PocdChosenCiv(cfg))[cat];
-	if lock == nil then return nil; end
-	local r;
-	if lock.Kind == "L" then
-		r = PocdQueryOne("SELECT LeaderName AS OwnerName, LeaderAbilityName AS AbilityName FROM Players WHERE LeaderType = ? ORDER BY CASE Domain WHEN 'Players:Expansion2_Players' THEN 0 ELSE 1 END LIMIT 1", lock.Owner);
-	else
-		r = PocdQueryOne("SELECT CivilizationName AS OwnerName, CivilizationAbilityName AS AbilityName FROM Players WHERE CivilizationType = ? ORDER BY CASE Domain WHEN 'Players:Expansion2_Players' THEN 0 ELSE 1 END LIMIT 1", lock.Owner);
-	end
-	if r == nil then return nil; end
-	return Locale.Lookup("LOC_POCD_LOCKED_BY", Locale.Lookup(r.AbilityName or ""), Locale.Lookup(r.OwnerName or ""));
-end
-
-local function PocdParseLockPrev(s)
-	local t = {};
-	if type(s) == "string" then
-		for cat, val in string.gmatch(s, "(%u)=([^;]*)") do t[cat] = val; end
-	end
-	return t;
-end
-
-local function PocdJoinLockPrev(t)
-	local parts = {};
-	for _, cat in ipairs(POCD_ITEM_CATS) do
-		if t[cat] ~= nil then table.insert(parts, cat .. "=" .. t[cat]); end
-	end
-	return table.concat(parts, ";");
-end
-
-local function PocdCurrentValue(parameters, parameterId)
-	local p = parameters.Parameters[parameterId];
-	if p ~= nil and type(p.Value) == "table" then return p.Value.Value; end
-	return nil;
-end
-
-local function PocdFindValue(p, value)
-	if p == nil or type(p.Values) ~= "table" or value == nil then return nil; end
-	for _, v in ipairs(p.Values) do
-		if v.Value == value then return v; end
-	end
-	return nil;
-end
-
--- Puts the locked items into the item menus of one slot and frees the menus that are no longer
--- locked. secretSources: letters of the leader/civilization menus rolled secretly just now
--- ("L", "C", "LC"); a menu changed by their lock becomes secret as well.
--- Must run inside a batch (PocdBatchIds). Returns true if anything was written.
-local function PocdApplyLocksFor(playerId, secretSources)
-	local parameters = GetPlayerParameters(playerId);
-	local cfg = PlayerConfigurations[playerId];
-	if parameters == nil or parameters.Parameters == nil or cfg == nil then return false; end
-	local leader = PocdCurrentValue(parameters, "PlayerLeader");
-	local civ = PocdCurrentValue(parameters, "PocdCiv");
-	if leader == nil or PocdIsRandomValue(leader) then leader = nil; end
-	if civ == nil or PocdIsRandomValue(civ) then civ = nil; end
-	local want = PocdLocksFor(leader, civ);
-
-	local wasLocked = PocdLockedCats(cfg);
-	local prevText = PocdGetPlayerValue(cfg, "POCD_LOCK_PREV");
-	if type(prevText) ~= "string" then prevText = ""; end
-	local prev = PocdParseLockPrev(prevText);
-	local hidden = PocdHiddenCats(cfg);
-	local newHidden, letters, writes = hidden, "", {};
-
-	for _, cat in ipairs(POCD_ITEM_CATS) do
-		local p = parameters.Parameters[POCD_ITEM_PARAMS[cat]];
-		local cur = PocdCurrentValue(parameters, POCD_ITEM_PARAMS[cat]);
-		local was = string.find(wasLocked, cat, 1, true) ~= nil;
-		local lock = want[cat];
-		local target = lock and PocdFindValue(p, lock.Item);
-		if target ~= nil then
-			letters = letters .. cat;
-			if not was then prev[cat] = cur or "RANDOM"; end
-			if cur ~= target.Value then table.insert(writes, { Param = p, Value = target }); end
-			if secretSources ~= nil and string.find(secretSources, lock.Kind, 1, true)
-				and not string.find(newHidden, cat, 1, true) then
-				newHidden = newHidden .. cat;
-			end
-		elseif was then
-			local back = PocdFindValue(p, prev[cat]) or PocdFindValue(p, "RANDOM");
-			prev[cat] = nil;
-			if back ~= nil and cur ~= back.Value then table.insert(writes, { Param = p, Value = back }); end
-		end
-	end
-
-	local changed = false;
-	-- the secret flag goes first so nobody ever sees an item that tells the rolled leader
-	if newHidden ~= hidden then cfg:SetValue("POCD_HIDDEN", newHidden); changed = true; end
-	if letters ~= wasLocked then cfg:SetValue("POCD_LOCKED", letters); changed = true; end
-	local newPrev = PocdJoinLockPrev(prev);
-	if newPrev ~= prevText then cfg:SetValue("POCD_LOCK_PREV", newPrev); changed = true; end
-	for _, w in ipairs(writes) do
-		PocdWriteValue(parameters, w.Param, w.Value);
-		changed = true;
-	end
-	if changed then
-		PocdLog("player " .. tostring(playerId) .. ": locked menus '" .. letters .. "' (leader " .. tostring(leader) .. ", civilization " .. tostring(civ) .. ")");
-	end
-	return changed;
-end
-
--- locks may be written only before the game exists and while the local player is not ready
--- (a ready player's menus are frozen; readying up applies the locks of the rolled picks)
-local function PocdLocksAllowed()
-	local okS, state = pcall(GameConfiguration.GetGameState);
-	if okS and GameStateTypes ~= nil and state ~= nil and state ~= GameStateTypes.GAMESTATE_PREGAME then return false; end
-	local localCfg = PlayerConfigurations[Network.GetLocalPlayerID()];
-	if localCfg ~= nil and localCfg:GetReady() then return false; end
-	return true;
-end
-
-local function PocdResolveRandomsFor(playerId, takenLeaders, inShare)
-	local parameters = GetPlayerParameters(playerId);
-	local cfg = PlayerConfigurations[playerId];
-	if parameters == nil or parameters.Parameters == nil or cfg == nil then return; end
-
-	-- which menus are random
-	local todo, letters = {}, "";
-	for _, r in ipairs(POCD_RANDOMIZABLE) do
-		local p = parameters.Parameters[r.ParameterId];
-		if p ~= nil and type(p.Value) == "table" and type(p.Values) == "table" and PocdIsRandomValue(p.Value.Value) then
-			table.insert(todo, { Param = p, Cat = r.Cat, ParameterId = r.ParameterId });
-			letters = letters .. r.Cat;
-		end
-	end
-	if #todo == 0 then return PocdApplyLocksFor(playerId, ""); end
-
-	-- the secret flag goes first so nobody ever sees the rolled values
-	cfg:SetValue("POCD_HIDDEN", PocdHiddenCats(cfg) .. letters);
-
-	-- stock binding: once the leader and civilization are known (rolled or chosen), their
-	-- named items fill the item menus; those menus are not rolled
-	local locked = nil;
-	local function LockNow()
-		if locked ~= nil then return; end
-		local sources = "";
-		if string.find(letters, "L", 1, true) then sources = sources .. "L"; end
-		if string.find(letters, "C", 1, true) then sources = sources .. "C"; end
-		PocdApplyLocksFor(playerId, sources);
-		locked = PocdLockedCats(cfg);
-	end
-
-	for _, t in ipairs(todo) do
-		if t.Cat ~= "L" and t.Cat ~= "C" then LockNow(); end
-		if locked ~= nil and string.find(locked, t.Cat, 1, true) then
-			PocdLog("player " .. tostring(playerId) .. ": " .. t.ParameterId .. " holds the locked item (no roll)");
-		else
-			local choices, shared = {}, {};
-			for _, v in ipairs(t.Param.Values) do
-				local val = v.Value;
-				if not v.Invalid and not PocdIsRandomValue(val) and val ~= "LEADER_SPECTATOR" then
-					if t.Cat ~= "L" then
-						table.insert(choices, v);
-					elseif not takenLeaders[val] and PocdIndexOf("L", val) ~= nil then
-						table.insert(choices, v);
-						if inShare(PocdIndexOf("L", val)) then table.insert(shared, v); end
-					end
-				end
-			end
-			if #shared > 0 then choices = shared; end
-			if #choices > 0 then
-				local v = choices[PocdRandom(#choices)];
-				if t.Cat == "L" then takenLeaders[v.Value] = true; end
-				PocdWriteValue(parameters, t.Param, v);
-				PocdLog("player " .. tostring(playerId) .. ": random " .. t.ParameterId .. " rolled (secret)");
-			else
-				PocdLog("player " .. tostring(playerId) .. ": random " .. t.ParameterId .. " has no free value");
-			end
-		end
-	end
-	LockNow();	-- only the leader/civilization were random: their locks still apply
-	return true;
-end
-
--- back to "Random" for the menus that were rolled secretly
-local function PocdRevertRandomsFor(playerId)
-	local parameters = GetPlayerParameters(playerId);
-	local cfg = PlayerConfigurations[playerId];
-	if parameters == nil or parameters.Parameters == nil or cfg == nil then return false; end
-	local letters = PocdHiddenCats(cfg);
-	if letters == "" then return false; end
-	cfg:SetValue("POCD_HIDDEN", "");
-	for _, r in ipairs(POCD_RANDOMIZABLE) do
-		if string.find(letters, r.Cat, 1, true) then
-			local p = parameters.Parameters[r.ParameterId];
-			if p ~= nil and type(p.Values) == "table" then
-				for _, v in ipairs(p.Values) do
-					if v.Value == "RANDOM" then
-						PocdWriteValue(parameters, p, v);
-						break;
-					end
-				end
-			end
-		end
-	end
-	PocdLog("player " .. tostring(playerId) .. ": secret random picks returned to random");
-	-- locks of a rolled leader/civilization go away with it (the menus get back what the player had)
-	PocdApplyLocksFor(playerId, nil);
-	return true;
-end
-
-
--- the slots this computer resolves: its own one; the host also the AI ones; hot seat all
-local function PocdOwnSlots(localPlayerId)
-	local targets = { localPlayerId };
-	local isHost = (not Network.IsInSession()) or Network.IsGameHost();
-	if isHost or GameConfiguration.IsHotseat() then
-		for _, id in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-			local cfg = PlayerConfigurations[id];
-			if id ~= localPlayerId and PocdIsMajorSlot(cfg) then
-				local status = cfg:GetSlotStatus();
-				if status == SlotStatus.SS_COMPUTER or (GameConfiguration.IsHotseat() and status == SlotStatus.SS_TAKEN) then
-					table.insert(targets, id);
-				end
-			end
-		end
-	end
-	return targets;
-end
-
--- runs f for the given slots in one batch: one broadcast per changed slot,
--- one lobby refresh at the end (each value on its own made the lobby hang on "Ready")
-local function PocdBatchIds(label, ids, f)
-	local changed = {};
-	g_PocdBatchWrite = true;
-	for _, id in ipairs(ids) do
-		local ok, res = pcall(f, id);
-		if not ok then
-			PocdLog(label .. " for player " .. tostring(id) .. " failed: " .. tostring(res));
-		elseif res then
-			table.insert(changed, id);
-		end
-	end
-	g_PocdBatchWrite = false;
-	for _, id in ipairs(changed) do
-		pcall(function() Network.BroadcastPlayerInfo(id); end);
-	end
-	if #changed > 0 and GameSetup_ConfigurationChanged ~= nil then
-		local ok, err = pcall(GameSetup_ConfigurationChanged);
-		if not ok then PocdLog(label .. " refresh failed: " .. tostring(err)); end
-	end
-	return #changed;
-end
-
--- every slot of this computer (its own one; the host also the AI ones)
-local function PocdBatch(label, localPlayerId, f)
-	return PocdBatchIds(label, PocdOwnSlots(localPlayerId), f);
-end
-
--- stock binding, after the player (or the host for an AI) picked a leader or a civilization
-function PocdApplyLocksNow(playerId)
-	if not PocdLocksAllowed() then return 0; end
-	return PocdBatchIds("locks", { playerId }, function(id) return PocdApplyLocksFor(id, nil); end);
-end
-
--- stock binding, consistency check of every slot of this computer (the staging room runs it
--- one frame after a row refresh: setting changed, player joined, AI slot added)
-function PocdCheckLocks(localPlayerId)
-	if not PocdLocksAllowed() then return 0; end
-	return PocdBatch("locks", localPlayerId, function(id) return PocdApplyLocksFor(id, nil); end);
-end
-
-function PocdResolveRandoms(localPlayerId)
-	if not PocdDraftActive() then return 0; end
-	local taken = {};
-	for _, id in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-		local cfg = PlayerConfigurations[id];
-		local l = cfg and cfg:GetLeaderTypeName();
-		if type(l) == "string" then taken[l] = true; end
-	end
-	local inShare = PocdLeaderShare();
-	return PocdBatch("random", localPlayerId, function(id) return PocdResolveRandomsFor(id, taken, inShare); end);
-end
-
--- 0.1.1: the host, when the launch countdown starts (and right before launch): AI slots that
--- still hold "Random" (added or changed after the host readied up) are rolled now, secretly
--- as on "Ready"; un-readying returns them to "Random" like the host's other AI slots
-function PocdHostFinishRandoms(reason)
-	if not PocdDraftActive() then return 0; end
-	if Network.IsInSession() and not Network.IsGameHost() then return 0; end
-	local localPlayerId = Network.GetLocalPlayerID();
-	local ids = {};
-	for _, id in ipairs(PocdOwnSlots(localPlayerId)) do
-		local cfg = PlayerConfigurations[id];
-		local parameters = GetPlayerParameters(id);
-		if id ~= localPlayerId and cfg ~= nil and cfg:GetSlotStatus() == SlotStatus.SS_COMPUTER
-			and parameters ~= nil and parameters.Parameters ~= nil then
-			for _, r in ipairs(POCD_RANDOMIZABLE) do
-				local p = parameters.Parameters[r.ParameterId];
-				if p ~= nil and type(p.Value) == "table" and PocdIsRandomValue(p.Value.Value) then
-					table.insert(ids, id);
-					break;
-				end
-			end
-		end
-	end
-	if #ids == 0 then return 0; end
-	PocdLog("host rolls " .. #ids .. " AI slot(s) still random (" .. tostring(reason) .. ")");
-	local taken = {};
-	for _, id in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-		local cfg = PlayerConfigurations[id];
-		local l = cfg and cfg:GetLeaderTypeName();
-		if type(l) == "string" then taken[l] = true; end
-	end
-	local inShare = PocdLeaderShare();
-	return PocdBatchIds("random", ids, function(id) return PocdResolveRandomsFor(id, taken, inShare); end);
-end
-
--- 0.1.2: the host, when the launch countdown starts and right before launch, rolls the item
--- menus that are still "Random" in ANY slot (a player who got the mod while joining sees no
--- draft menus until he rejoins the lobby; his menus stay "Random" and nothing rolls them).
--- Stock binding is honoured. The result is kept only on the host and goes only into the
--- game settings (bits), so it stays secret; it is kept while the menu stays "Random".
-g_PocdHostRolls = g_PocdHostRolls or {};
--- 0.1.3: items that are a leader's own mechanic (Config POCD_LeaderMechanics) are never a pick
-local _pocdMechanics = nil;
-function PocdIsMechanicItem(item)
-	if _pocdMechanics == nil then
-		_pocdMechanics = {};
-		for _, r in ipairs(PocdQuery("SELECT ItemType FROM POCD_LeaderMechanics")) do _pocdMechanics[r.ItemType] = true; end
-	end
-	return item ~= nil and _pocdMechanics[item] == true;
-end
-local function PocdItemChoices(playerId, cat)
-	local out = {};
-	local parameters = GetPlayerParameters(playerId);
-	local p = parameters and parameters.Parameters and parameters.Parameters[POCD_ITEM_PARAMS[cat]];
-	if p ~= nil and type(p.Values) == "table" then
-		for _, v in ipairs(p.Values) do
-			if not v.Invalid and type(v.Value) == "string" and not PocdIsRandomValue(v.Value) and not PocdIsMechanicItem(v.Value) then table.insert(out, v.Value); end
-		end
-	end
-	if #out == 0 then
-		for _, r in ipairs(PocdQuery("SELECT Cat, Idx, Entity FROM POCD_Index ORDER BY Cat, Idx")) do
-			if r.Cat == cat and not PocdIsMechanicItem(r.Entity) then table.insert(out, r.Entity); end
-		end
-	end
-	return out;
-end
-
-function PocdHostRollRemaining(reason)
-	if not PocdDraftActive() then return 0; end
-	if Network.IsInSession() and not Network.IsGameHost() then return 0; end
-	local keys = {};
-	for _, menu in ipairs(POCD_MENUS) do keys[menu.Cat] = menu.Key; end
-	local count = 0;
-	for _, id in ipairs(GameConfiguration.GetParticipatingPlayerIDs()) do
-		local cfg = PlayerConfigurations[id];
-		if PocdIsMajorSlot(cfg) then
-			local leader = cfg:GetLeaderTypeName();
-			if type(leader) ~= "string" or PocdIsRandomValue(leader) then leader = nil; end
-			local civ = PocdChosenCiv(cfg);
-			if civ == nil then
-				local okC, real = pcall(function() return cfg:GetCivilizationTypeName(); end);
-				if okC and type(real) == "string" then civ = real; end
-			end
-			local locks = PocdLocksFor(leader, civ);
-			local rolls = g_PocdHostRolls[id] or {};
-			local done = "";
-			for _, cat in ipairs(POCD_ITEM_CATS) do
-				local v = PocdGetPlayerValue(cfg, keys[cat]);
-				if v == nil or (type(v) == "string" and PocdIsRandomValue(v)) then
-					local lock = locks[cat];
-					local cur = rolls[cat];
-					if lock ~= nil then
-						cur = { Item = lock.Item, Lock = true };
-					elseif cur == nil or cur.Lock then
-						local choices = PocdItemChoices(id, cat);
-						if #choices > 0 then cur = { Item = choices[PocdRandom(#choices)], Lock = false }; else cur = nil; end
-					end
-					rolls[cat] = cur;
-					if cur ~= nil then done = done .. cat .. (cur.Lock and "*" or ""); end
-				else
-					rolls[cat] = nil;
-				end
-			end
-			g_PocdHostRolls[id] = rolls;
-			if done ~= "" then
-				count = count + 1;
-				PocdLog("host rolled player " .. tostring(id) .. " menus still random: " .. done .. " (* = stock binding) (" .. tostring(reason) .. ")");
-			end
-			if leader == nil then
-				PocdLog("player " .. tostring(id) .. ": leader still random - the game picks it, this slot has no draft");
-			end
-		end
-	end
-	return count;
-end
-
-function PocdRevertRandoms(localPlayerId)
-	return PocdBatch("revert", localPlayerId, PocdRevertRandomsFor);
-end
-
--------------------------------------------------------------------------------
--- Host: picks -> bits in the game settings (written when the launch countdown starts
--- and again right before launch; POCD_BITS_SEQ tells the staging room that the change
--- was only the bits, so nobody is un-readied by it)
--------------------------------------------------------------------------------
-local _pocdCats = nil;
-local _pocdMaxSlots = 14;
-local function PocdCats()
-	if _pocdCats == nil then
-		_pocdCats = {};
-		for _, r in ipairs(PocdQuery("SELECT Cat, Bits FROM POCD_Cats")) do
-			table.insert(_pocdCats, { Cat = r.Cat, Bits = r.Bits });
-		end
-		local s = PocdQueryOne("SELECT Value FROM POCD_Settings WHERE Name = 'MaxSlots'");
-		if s ~= nil then _pocdMaxSlots = s.Value; end
-	end
-	return _pocdCats, _pocdMaxSlots;
-end
-
--- 0.1.1: the draft works only in Gathering Storm network games (LAN / internet); there the
--- five menus exist (ParameterDependencies on RULESET, no single player / hot seat / cloud)
-function PocdDraftActive()
-	local ok, active = pcall(function()
-		if GameConfiguration.GetRuleSet() ~= "RULESET_EXPANSION_2" then return false; end
-		if not GameConfiguration.IsAnyMultiplayer() then return false; end
-		if GameConfiguration.IsHotseat() or GameConfiguration.IsPlayByCloud() then return false; end
-		return true;
-	end);
-	return ok and active == true;
-end
-
--- 0.1.2: this computer shows the draft lobby; the marker in the player's settings tells the
--- host who sees the draft menus (a player who got the mod while joining does not, until he
--- rejoins the lobby). Key POCD_LOBBYUI (POCD_UI is the improvement menu).
-POCD_UI_VERSION = "0.1.3";
-function PocdMarkUI()
-	if not PocdDraftActive() then return false; end
-	local id = Network.GetLocalPlayerID();
-	local cfg = id ~= nil and PlayerConfigurations[id] or nil;
-	if cfg == nil or not PocdIsMajorSlot(cfg) then return false; end
-	if PocdGetPlayerValue(cfg, "POCD_LOBBYUI") == POCD_UI_VERSION then return false; end
-	cfg:SetValue("POCD_LOBBYUI", POCD_UI_VERSION);
-	pcall(function() Network.BroadcastPlayerInfo(id); end);
-	PocdLog("player " .. tostring(id) .. ": draft lobby marker written (" .. POCD_UI_VERSION .. ")");
-	return true;
-end
-
-function PocdHasUI(playerId)
-	return PocdGetPlayerValue(PlayerConfigurations[playerId], "POCD_LOBBYUI") ~= nil;
-end
-
--- players with a draft: slots 0 .. PocdMaxSlots() - 1 (the staging room blocks the launch
--- when a civilization sits in a later slot)
-function PocdMaxSlots()
-	local _, maxSlots = PocdCats();
-	return maxSlots;
-end
-
--- pick numbers of one slot: L, C, D, B, I, U (missing = random/none)
-function PocdSlotPicks(playerId)
-	local picks = {};
-	local cfg = PlayerConfigurations[playerId];
-	if not PocdIsMajorSlot(cfg) then return picks; end
-	local leader = cfg:GetLeaderTypeName();
-	if type(leader) == "string" then picks.L = PocdIndexOf("L", leader); end
-	picks.C = PocdIndexOf("C", PocdChosenCiv(cfg));
-	-- 0.1.2: a civilization menu still on "Random" (a player without the draft menus): the
-	-- civilization the game gives the slot is the drafted one (it brings only its ability)
-	if picks.C == nil and picks.L ~= nil and PocdDraftActive() then
-		local okC, real = pcall(function() return cfg:GetCivilizationTypeName(); end);
-		if okC and type(real) == "string" then picks.C = PocdIndexOf("C", real); end
-	end
-	local rolls = g_PocdHostRolls[playerId];
-	for _, menu in ipairs(POCD_MENUS) do
-		if menu.Cat ~= "C" then
-			local v = PocdGetPlayerValue(cfg, menu.Key);
-			if type(v) == "string" and not PocdIsRandomValue(v) then
-				picks[menu.Cat] = PocdIndexOf(menu.Cat, v);
-			elseif rolls ~= nil and rolls[menu.Cat] ~= nil then
-				picks[menu.Cat] = PocdIndexOf(menu.Cat, rolls[menu.Cat].Item);	-- 0.1.2: rolled by the host
-			end
-		end
-	end
-	return picks;
-end
-
-function PocdHostWriteBits(reason)
-	if Network.IsInSession() and not Network.IsGameHost() then return false; end
-	local cats, maxSlots = PocdCats();
-	local active = PocdDraftActive();
-	local changed = 0;
-	for slot = 0, maxSlots - 1 do
-		local picks = active and PocdSlotPicks(slot) or {};	-- no draft: all bits 0
-		for _, c in ipairs(cats) do
-			local n = picks[c.Cat] or 0;
-			for b = 0, c.Bits - 1 do
-				local key = "POCD_S" .. slot .. "_" .. c.Cat .. "_B" .. b;
-				local want = (math.floor(n / (2 ^ b)) % 2 == 1) and 1 or 0;
-				local ok, cur = pcall(GameConfiguration.GetValue, key);
-				if not ok or cur == nil then cur = 0; end
-				if cur ~= want then
-					GameConfiguration.SetValue(key, want);
-					changed = changed + 1;
-				end
-			end
-		end
-	end
-	if changed > 0 then
-		local okS, seq = pcall(GameConfiguration.GetValue, "POCD_BITS_SEQ");
-		if not okS or type(seq) ~= "number" then seq = 0; end
-		GameConfiguration.SetValue("POCD_BITS_SEQ", seq + 1);
-		pcall(function() Network.BroadcastGameConfig(); end);
-		PocdLog("host wrote " .. changed .. " bit values (" .. tostring(reason) .. ")");
-	end
-	return changed > 0;
-end
-
-function PocdLogPicks(reason)
-	local cats, maxSlots = PocdCats();
-	PocdLog(tostring(reason) .. ": stock binding " .. (PocdStockBindOn() and "on" or "off"));
-	for slot = 0, maxSlots - 1 do
-		local cfg = PlayerConfigurations[slot];
-		local picks = PocdSlotPicks(slot);
-		if picks.L ~= nil then
-			local parts = {};
-			table.insert(parts, "leader=" .. tostring(cfg:GetLeaderTypeName()) .. "#" .. tostring(picks.L));
-			table.insert(parts, "civ=" .. tostring(cfg:GetCivilizationTypeName()) .. "/" .. tostring(PocdGetPlayerValue(cfg, "POCD_CIV")) .. "#" .. tostring(picks.C));
-			for _, menu in ipairs(POCD_MENUS) do
-				if menu.Cat ~= "C" then
-					table.insert(parts, menu.Cat .. "=" .. tostring(PocdGetPlayerValue(cfg, menu.Key)) .. "#" .. tostring(picks[menu.Cat]));
-				end
-			end
-			table.insert(parts, "secret=" .. PocdHiddenCats(cfg));
-			local hr = "";
-			for cat, r in pairs(g_PocdHostRolls[slot] or {}) do hr = hr .. cat; end
-			if hr ~= "" then table.insert(parts, "hostrolled=" .. hr); end
-			table.insert(parts, "lobby=" .. tostring(PocdGetPlayerValue(cfg, "POCD_LOBBYUI")));
-			PocdLog(tostring(reason) .. " slot " .. slot .. ": " .. table.concat(parts, " "));
-		end
-	end
-end
+include( "POCD_Bootstrap" );

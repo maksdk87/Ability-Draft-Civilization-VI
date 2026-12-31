@@ -13,22 +13,24 @@ This script regenerates only the generated parts and leaves everything hand-writ
   * the POCD_Index block in Data/POCD_Schema.sql and Config/POCD_Config.sql,
   * POCD_Cats (bits per menu) and MaxSlots in Config/POCD_Config.sql.
 
-The pick index (number of each leader/civilization/item, 1-based, sorted by type name inside
-each menu) is read from Data/POCD_Schema.sql, or rebuilt from a configuration database:
-  build_mod.py <mod folder>                          # keep the index, regenerate the rest
-  build_mod.py <mod folder> --pool-db DebugConfiguration.sqlite [--domain Players:Expansion2_Players]
-Options: --slots 14 (players with a draft), --gamecore Expansion2 (added to every criterion;
-'' for none), --check (only report whether anything would change).
-
-Checked 18.10.2026: on the 0.1.1 folder with --gamecore '' it reproduces v27.5 byte for byte;
---pool-db on a configuration database without other mods gives the current index (77 L, 50 C,
-16 D, 16 B, 23 I, 58 U). With other mods loaded (BBG Expanded) PlayerItems also holds their
-items and non-unique ones (UNIT_GREAT_DIPLOMAT...) - filter before using such a pool.
+The pick index is 1-based per menu. Without --pool-db it is read from Data/POCD_Schema.sql
+and kept unchanged. With --pool-db (a configuration database, optionally with --gameplay-db
+a gameplay database for table-based item categories and unique-item filtering):
+  build_mod.py <mod folder> --pool-db DebugConfiguration.sqlite --gameplay-db DebugGameplay.sqlite
+keeps the existing POCD_Index numbers of every item already in the index (saves and old
+indices stay valid) and appends new entities sorted by name at the end of their category.
+Item categories come from the gameplay tables (Districts, Buildings, Improvements, Units),
+NOT from type name prefixes (some unique buildings are named LEADER_BUILDING_*).
+Options: --slots 14 (slots with bits), --domain Players:Expansion2_Players,
+--gamecore Expansion2 ('' for none), --resort (ignore old index order and rebuild sorted),
+--check (only report whether anything would change).
 """
 import argparse, glob, os, re, sqlite3, sys
 
 CATS = ['L', 'C', 'D', 'B', 'I', 'U']
 ITEM_PREFIX = {'D': 'DISTRICT_', 'B': 'BUILDING_', 'I': 'IMPROVEMENT_', 'U': 'UNIT_'}
+CAT_TABLE = {'D': ('Districts', 'DistrictType'), 'B': ('Buildings', 'BuildingType'),
+             'I': ('Improvements', 'ImprovementType'), 'U': ('Units', 'UnitType')}
 IDX_ROW = re.compile(r"^\('([LCDBIU])', (\d+), '([A-Za-z0-9_]+)'\)[,;]$")
 IDX_HEAD = 'INSERT OR REPLACE INTO POCD_Index (Cat, Idx, Entity) VALUES\n'
 
@@ -69,16 +71,80 @@ def index_from_sql(path):
     return out
 
 
-def index_from_db(db, domain):
+def index_from_db(db, domain, gameplay_db=None, old_index=None, resort=False):
     g = sqlite3.connect('file:%s?mode=ro' % db, uri=True)
     q = lambda s, *a: [r[0] for r in g.execute(s, a)]
     out = {
-        'L': sorted(set(q('SELECT LeaderType FROM Players WHERE Domain = ?', domain))),
-        'C': sorted(set(q('SELECT CivilizationType FROM Players WHERE Domain = ?', domain))),
+        'L': sorted(set(t for t in q('SELECT LeaderType FROM Players WHERE Domain = ?', domain)
+                        if t and t != 'LEADER_SPECTATOR')),
+        'C': sorted(set(t for t in q('SELECT CivilizationType FROM Players WHERE Domain = ?', domain) if t)),
     }
-    items = set(q('SELECT Type FROM PlayerItems WHERE Domain = ?', domain))
-    for c, pre in ITEM_PREFIX.items():
-        out[c] = sorted(t for t in items if t.startswith(pre))
+
+    # gameplay tables for item category (by table, never by prefix) and unique-major-trait filter
+    item_table_cat = {}
+    item_trait = {}
+    major_traits = set()
+    if gameplay_db:
+        gp = sqlite3.connect('file:%s?mode=ro' % gameplay_db, uri=True)
+        for cat, (tbl, col) in CAT_TABLE.items():
+            for ent, tr in gp.execute('SELECT %s, TraitType FROM %s' % (col, tbl)):
+                item_table_cat[ent] = cat
+                item_trait[ent] = tr
+        for r in gp.execute("SELECT ct.TraitType FROM CivilizationTraits ct JOIN Civilizations c "
+                            "ON c.CivilizationType = ct.CivilizationType "
+                            "WHERE c.StartingCivilizationLevelType = 'CIVILIZATION_LEVEL_FULL_CIV'"):
+            if r[0]:
+                major_traits.add(r[0])
+        for r in gp.execute("SELECT lt.TraitType FROM LeaderTraits lt JOIN CivilizationLeaders cl "
+                            "ON cl.LeaderType = lt.LeaderType JOIN Civilizations cv "
+                            "ON cv.CivilizationType = cl.CivilizationType "
+                            "WHERE cv.StartingCivilizationLevelType = 'CIVILIZATION_LEVEL_FULL_CIV'"):
+            if r[0]:
+                major_traits.add(r[0])
+        gp.close()
+
+    old_cat_of = {}
+    if old_index:
+        for c in CATS:
+            for e in old_index[c]:
+                old_cat_of[e] = c
+
+    items = set(q('SELECT DISTINCT Type FROM PlayerItems WHERE Domain = ?', domain))
+    for c in ('D', 'B', 'I', 'U'):
+        out[c] = []
+    for t in sorted(items):
+        if not t:
+            continue
+        cat = item_table_cat.get(t) or old_cat_of.get(t)
+        if cat is None:
+            for cc, pre in ITEM_PREFIX.items():
+                if t.startswith(pre):
+                    cat = cc
+                    break
+        if cat not in ('D', 'B', 'I', 'U'):
+            continue
+        # unique items only: trait of a major civilization or one of its leaders (when known)
+        if gameplay_db and major_traits:
+            tr = item_trait.get(t)
+            if tr is not None and tr not in major_traits:
+                continue
+            if tr is None and not (old_cat_of.get(t) == cat):
+                continue
+        out[cat].append(t)
+    for c in ('D', 'B', 'I', 'U'):
+        out[c] = sorted(set(out[c]))
+
+    if old_index and not resort:
+        merged = {}
+        for c in CATS:
+            kept = list(old_index[c])
+            seen = set(kept)
+            for e in out[c]:
+                if e not in seen:
+                    kept.append(e)
+                    seen.add(e)
+            merged[c] = kept
+        out = merged
     return out
 
 
@@ -128,7 +194,6 @@ def action(s, c, b):
 
 
 def strip_blocks(s, start_re, end_tag):
-    """remove every generated block; return text and the position of the first one (or None)"""
     first = None
     while True:
         m = re.search(start_re, s)
@@ -166,7 +231,9 @@ def main():
     ap.add_argument('--slots', type=int, default=14)
     ap.add_argument('--gamecore', default='Expansion2')
     ap.add_argument('--pool-db')
+    ap.add_argument('--gameplay-db')
     ap.add_argument('--domain', default='Players:Expansion2_Players')
+    ap.add_argument('--resort', action='store_true')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
     mod = a.mod
@@ -175,7 +242,11 @@ def main():
     infos = glob.glob(os.path.join(mod, '*.modinfo'))
     if len(infos) != 1:
         raise SystemExit('expected one .modinfo in %s' % mod)
-    index = index_from_db(a.pool_db, a.domain) if a.pool_db else index_from_sql(schema)
+    old_index = index_from_sql(schema)
+    if a.pool_db:
+        index = index_from_db(a.pool_db, a.domain, a.gameplay_db, old_index, a.resort)
+    else:
+        index = old_index
     bits = {c: max(1, len(index[c]).bit_length()) for c in CATS}
     changes = []
 

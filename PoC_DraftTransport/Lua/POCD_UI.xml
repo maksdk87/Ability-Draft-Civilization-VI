@@ -1,2 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Context />
+<Context Name="POCD_UI">
+
+	<Container ID="POCD_DraftRoot" Anchor="L,T" Offset="0,0" Size="4000,4000" ConsumeMouse="0" Hidden="1">
+		<AlphaAnim ID="POCD_DraftTicker" Size="1,1" AlphaStart="0" AlphaEnd="0" />
+
+		<Grid ID="POCD_DraftPanel" Anchor="L,T" Offset="0,0" Size="310,400" Texture="Controls_DropdownPanel" SliceCorner="10,10" SliceTextureSize="22,22" ConsumeMouse="1" Hidden="1">
+			<Label ID="DraftTitle" Anchor="L,T" Offset="12,12" Size="212,26" Style="FontFlair16" WrapWidth="210" TruncateWidth="210" Color="240,235,215,255" String="LOC_POCD_INGAME_TITLE" />
+			<GridButton ID="DraftCloseBtn" Anchor="R,T" Offset="-8,10" Size="72,24" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24" String="LOC_POCD_INGAME_CLOSE" />
+			<Label ID="DraftSubTitle" Anchor="L,T" Offset="12,40" Size="286,20" Style="FontNormal14" WrapWidth="286" TruncateWidth="286" Color="245,222,150,255" String="" />
+
+			<Stack ID="DraftRowsStack" Anchor="L,T" Offset="12,64" Size="286,192" StackGrowth="Bottom" Padding="2" />
+
+			<Box ID="DraftDescBox" Anchor="L,T" Offset="12,262" Size="286,120" Color="24,46,66,230">
+				<Stack ID="DraftDescStack" Anchor="L,T" Offset="8,8" Size="270,auto" StackGrowth="Bottom" Padding="4">
+					<Label ID="DraftDescTitle" Anchor="L,T" Offset="0,0" Size="270,auto" WrapWidth="270" Style="FontNormal14" Color="245,222,150,255" String="" />
+					<Label ID="DraftDescText" Anchor="L,T" Offset="0,0" Size="270,auto" WrapWidth="270" Style="FontNormal14" Color="232,236,240,255" String="" />
+				</Stack>
+			</Box>
+		</Grid>
+	</Container>
+
+	<Instance Name="POCD_DraftPlayerBtn">
+		<Button ID="Button" Anchor="L,T" Size="36,36" Offset="0,0">
+			<Image ID="BG" Texture="CircleBacking44" Size="36,36" Anchor="C,C" />
+			<Image ID="Icon" Icon="ICON_CIVILIZATION_UNKNOWN" Size="24,24" Anchor="C,C" />
+		</Button>
+	</Instance>
+
+	<Instance Name="POCD_DraftPickRow">
+		<GridButton ID="RowButton" Anchor="L,T" Size="286,30" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24">
+			<Image ID="RowIcon" Size="22,22" Anchor="L,C" Offset="5,0" Icon="ICON_CIVILIZATION_UNKNOWN" />
+			<Label ID="RowText" Size="246,24" Anchor="L,C" Offset="32,0" Style="FontNormal14" TruncateWidth="244" Color="232,236,240,255" String="" />
+		</GridButton>
+	</Instance>
+
+</Context>

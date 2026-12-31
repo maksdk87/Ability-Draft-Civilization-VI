@@ -1,5 +1,5 @@
 -- =============================================================================
--- POCD 0.1.3: abilities and the drafted unique items.
+-- POCD 0.2.0: abilities and the drafted unique items.
 -- Runs after POCD_Apply.sql (needs POCD_Slots, POCD_SlotCivs, POCD_MajorItemTraits).
 -- Only in a drafted game: every change below depends on rows in POCD_Slots.
 -- =============================================================================
@@ -25,6 +25,12 @@ WHERE lt.TraitType NOT IN (SELECT TraitType FROM POCD_MajorItemTraits);
 INSERT OR IGNORE INTO POCD_AbilityTraits (TraitType)
 SELECT ct.TraitType FROM CivilizationTraits ct JOIN POCD_SlotCivs c ON c.CivilizationType = ct.CivilizationType
 WHERE ct.TraitType NOT IN (SELECT TraitType FROM POCD_MajorItemTraits);
+-- 0.2.0 (c): leader agenda traits of drafted leaders (BBG Expanded puts some abilities there, e.g. Owl)
+INSERT OR IGNORE INTO POCD_AbilityTraits (TraitType)
+SELECT at.TraitType FROM AgendaTraits at
+JOIN HistoricalAgendas ha ON ha.AgendaType = at.AgendaType
+JOIN POCD_Slots s ON s.LeaderType = ha.LeaderType
+WHERE at.TraitType NOT IN (SELECT TraitType FROM POCD_MajorItemTraits);
 
 -- -----------------------------------------------------------------------------
 -- (a) A mine/farm bonus next to a unique district belongs to the civilization's ability,
@@ -363,5 +369,54 @@ WHERE EXISTS (SELECT 1 FROM Modifiers WHERE ModifierId = 'POCD_DIDO_ALLOW_CAPITA
 INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId)
 SELECT 'TRAIT_LEADER_FOUNDER_CARTHAGE', 'POCD_DIDO_ALLOW_CAPITAL_MOVE'
 WHERE EXISTS (SELECT 1 FROM Modifiers WHERE ModifierId = 'POCD_DIDO_ALLOW_CAPITAL_MOVE');
+
+-- -----------------------------------------------------------------------------
+-- (e) 0.2.0: Pochteca Enclave (Tolteca, DISTRICT_LIME_TEO_TOLLAN) governor point. BBG's
+--     Spearthrower.sql puts MODIFIER_ALL_PLAYERS_ADJUST_GOVERNOR_POINTS on Teotihuacan's
+--     civilization ability trait, so every player with an enclave got the point while ANY
+--     Teotihuacan was in the game (even with no Teotihuacan civ trait on that player).
+--     In a draft: remove it from the civ trait and attach a player-scoped copy to the
+--     enclave district's own item trait (held by whoever drafted the enclave).
+-- -----------------------------------------------------------------------------
+INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+SELECT 'POCD_ENCLAVE_GOV_POINT', 'MODIFIER_PLAYER_ADJUST_GOVERNOR_POINTS', m.SubjectRequirementSetId
+FROM Modifiers m
+WHERE m.ModifierId = 'BBG_ENCLAVE_GRANT_GOVERNOR_POINT'
+  AND EXISTS (SELECT 1 FROM POCD_Slots)
+  AND EXISTS (SELECT 1 FROM Traits WHERE TraitType = 'TRAIT_CIVILIZATION_DISTRICT_LIME_TEO_TOLLAN')
+  AND EXISTS (SELECT 1 FROM DynamicModifiers WHERE ModifierType = 'MODIFIER_PLAYER_ADJUST_GOVERNOR_POINTS');
+INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Type, Value, Extra, SecondExtra)
+SELECT 'POCD_ENCLAVE_GOV_POINT', a.Name, a.Type, a.Value, a.Extra, a.SecondExtra
+FROM ModifierArguments a
+WHERE a.ModifierId = 'BBG_ENCLAVE_GRANT_GOVERNOR_POINT'
+  AND EXISTS (SELECT 1 FROM Modifiers WHERE ModifierId = 'POCD_ENCLAVE_GOV_POINT');
+INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId)
+SELECT 'TRAIT_CIVILIZATION_DISTRICT_LIME_TEO_TOLLAN', 'POCD_ENCLAVE_GOV_POINT'
+WHERE EXISTS (SELECT 1 FROM Modifiers WHERE ModifierId = 'POCD_ENCLAVE_GOV_POINT')
+  AND EXISTS (SELECT 1 FROM Traits WHERE TraitType = 'TRAIT_CIVILIZATION_DISTRICT_LIME_TEO_TOLLAN');
+DELETE FROM TraitModifiers
+WHERE TraitType = 'TRAIT_CIVILIZATION_LIME_TEO_MEN_BECOME_GODS'
+  AND ModifierId = 'BBG_ENCLAVE_GRANT_GOVERNOR_POINT'
+  AND EXISTS (SELECT 1 FROM POCD_Slots)
+  AND EXISTS (SELECT 1 FROM Modifiers WHERE ModifierId = 'POCD_ENCLAVE_GOV_POINT');
+
+-- -----------------------------------------------------------------------------
+-- (f) 0.2.0: Spearthrower Owl "Lord of the West" trade routes & enclave production. BBG 7.5.1 puts
+--     all 4 modifiers on the AGENDA trait TRAIT_AGENDA_LIME_TEO_OWL_LORD_OF_WEST and none on the
+--     leader ability trait TRAIT_LEADER_LIME_TEO_OWL_FIRE_IS_BORN, so a drafted Owl only gets them
+--     if she also happens to roll that agenda. In draft games move them to her ability trait.
+-- -----------------------------------------------------------------------------
+INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId)
+SELECT 'TRAIT_LEADER_LIME_TEO_OWL_FIRE_IS_BORN', tm.ModifierId
+FROM TraitModifiers tm
+WHERE tm.TraitType = 'TRAIT_AGENDA_LIME_TEO_OWL_LORD_OF_WEST'
+  AND tm.ModifierId IN ('BBG_SPEARTHROWER_TRADEROUTE_UD', 'BBG_SPEARTHROWER_TRADEROUTE_CONSULATE', 'BBG_SPEARTHROWER_TRADEROUTE_CHANCERY', 'BBG_SPEARTHROWER_DIPLOMATIC_QUARTER_PRODUCTION')
+  AND EXISTS (SELECT 1 FROM POCD_Slots)
+  AND EXISTS (SELECT 1 FROM Traits WHERE TraitType = 'TRAIT_LEADER_LIME_TEO_OWL_FIRE_IS_BORN');
+DELETE FROM TraitModifiers
+WHERE TraitType = 'TRAIT_AGENDA_LIME_TEO_OWL_LORD_OF_WEST'
+  AND ModifierId IN ('BBG_SPEARTHROWER_TRADEROUTE_UD', 'BBG_SPEARTHROWER_TRADEROUTE_CONSULATE', 'BBG_SPEARTHROWER_TRADEROUTE_CHANCERY', 'BBG_SPEARTHROWER_DIPLOMATIC_QUARTER_PRODUCTION')
+  AND EXISTS (SELECT 1 FROM POCD_Slots)
+  AND EXISTS (SELECT 1 FROM TraitModifiers WHERE TraitType = 'TRAIT_LEADER_LIME_TEO_OWL_FIRE_IS_BORN' AND ModifierId = 'BBG_SPEARTHROWER_TRADEROUTE_UD');
 
 INSERT OR IGNORE INTO POCD_Hits (Name) VALUES ('abilities_done');

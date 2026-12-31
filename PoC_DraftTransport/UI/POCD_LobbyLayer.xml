@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="CivTech/Libs/ForgeUI/ForgeUI_Assets/Controls.xsd" Style="FontNormal14">
+
+	<!-- Loaded dynamically by POCD_Bootstrap via ContextPtr:LoadNewContext.
+	     Never replaces any lobby XML; instances are parented into the host lobby controls from Lua. -->
+
+	<Container ID="LayerRoot" Anchor="L,T" Offset="0,0" Size="4,4" ConsumeMouse="0">
+		<AlphaAnim ID="POCD_MainTicker" Size="1,1" AlphaStart="0" AlphaEnd="0" />
+	</Container>
+
+	<!-- Floating overlays: positioned from Lua relative to their own origin on screen -->
+	<Container ID="OverlayHolder" Anchor="L,T" Offset="0,0" Size="4000,4000">
+		<Container ID="PocdPickerRoot" Anchor="L,T" Size="4000,4000" Hidden="1">
+			<Button ID="PocdPickerCatcher" Size="4000,4000" />
+			<Grid ID="PocdPickerPanel" Anchor="L,T" Size="300,300" Texture="Controls_DropdownPanel" SliceCorner="10,10" SliceTextureSize="22,22">
+				<ScrollPanel ID="PocdPickerScroll" Anchor="L,T" Offset="5,7" Size="290,286" Vertical="1" AutoScrollBar="1">
+					<Stack ID="PocdPickerStack" Anchor="L,T" StackGrowth="Bottom" Padding="1" />
+					<ScrollBar ID="PocdPickerBar" Style="Slider_Blue" Anchor="R,C" AnchorSide="I,I" Length="286" />
+				</ScrollPanel>
+			</Grid>
+		</Container>
+
+		<Container ID="PocdTipContainer" Anchor="L,T" Size="420,300" Hidden="1" />
+		<AlphaAnim ID="PocdTipTicker" Size="1,1" AlphaStart="0" AlphaEnd="0" />
+
+		<!-- One-window ban dialog with 6 tabs (like the wonder ban, all bans in one place) -->
+		<Container ID="POCD_BanRoot" Anchor="L,T" Size="4000,4000" Hidden="1">
+			<Button ID="POCD_BanCatcher" Size="4000,4000" />
+			<Grid ID="POCD_BanWindow" Anchor="L,T" Size="1200,780" Texture="Controls_DropdownPanel" SliceCorner="10,10" SliceTextureSize="22,22">
+				<Label ID="BanTitle" Anchor="L,T" Offset="22,16" Style="FontFlair24" String="LOC_POCD_BAN_TITLE" />
+				<Label ID="BanSummary" Anchor="R,T" Offset="-24,22" Style="FontNormal14" String="" />
+
+				<Stack ID="BanTabStack" Anchor="L,T" Offset="18,58" Size="1160,40" StackGrowth="Right" Padding="4" />
+
+				<Stack ID="BanToolStack" Anchor="L,T" Offset="18,106" Size="380,34" StackGrowth="Right" Padding="10">
+					<GridButton ID="BanAllowAllBtn" Size="175,32" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24" String="LOC_POCD_BAN_ALLOW_ALL" />
+					<GridButton ID="BanBanAllBtn" Size="175,32" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24" String="LOC_POCD_BAN_BAN_ALL" />
+				</Stack>
+				<Label ID="BanCountLabel" Anchor="L,T" Offset="415,110" Size="380,26" Style="FontNormalMedium14" String="" />
+				<Label ID="BanReadOnlyLabel" Anchor="R,T" Offset="-24,110" Size="360,26" Style="FontNormalMedium14" ColorSet="Red" String="LOC_POCD_BAN_HOST_ONLY" Hidden="1" />
+
+				<Grid ID="BanListGrid" Anchor="L,T" Offset="18,148" Size="812,546" Texture="Controls_DropdownPanel" SliceCorner="10,10" SliceTextureSize="22,22">
+					<ScrollPanel ID="BanScroll" Anchor="L,T" Offset="8,8" Size="788,530" Vertical="1" AutoScrollBar="1">
+						<Stack ID="BanItemsStack" Anchor="L,T" StackGrowth="Bottom" Padding="3" />
+						<ScrollBar ID="BanScrollBar" Style="Slider_Blue" Anchor="R,C" AnchorSide="O,I" />
+					</ScrollPanel>
+				</Grid>
+
+				<Grid ID="BanInfoGrid" Anchor="L,T" Offset="842,148" Size="338,546" Texture="Controls_DropdownPanel" SliceCorner="10,10" SliceTextureSize="22,22">
+					<Image ID="BanInfoIcon" Anchor="C,T" Offset="0,18" Size="64,64" Icon="ICON_CIVILIZATION_UNKNOWN" />
+					<Label ID="BanInfoName" Anchor="C,T" Offset="0,92" Size="300,46" Style="FontFlair16" WrapWidth="290" Align="Center" String="" />
+					<ScrollPanel ID="BanInfoDescScroll" Anchor="C,T" Offset="0,146" Size="310,380" Vertical="1" AutoScrollBar="1">
+						<Label ID="BanInfoDesc" Anchor="L,T" WrapWidth="290" Style="FontNormal14" String="" />
+						<ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="O,I" Offset="-2,-11" />
+					</ScrollPanel>
+				</Grid>
+
+				<Stack ID="BanBottomStack" Anchor="C,B" Offset="0,-18" StackGrowth="Right" Padding="30">
+					<GridButton ID="BanCancelBtn" Size="230,42" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24" String="LOC_POCD_BAN_CANCEL" />
+					<GridButton ID="BanOkBtn" Style="ButtonConfirm" Size="230,42" String="LOC_POCD_BAN_OK" />
+				</Stack>
+			</Grid>
+		</Container>
+	</Container>
+
+	<!-- hidden holder so CivToolTip instance can be built into our own XML before reparenting/positioning -->
+	<Container ID="TooltipContainer" Anchor="L,T" Size="420,300" Hidden="1" />
+
+	<!-- Instances -->
+	<Instance Name="POCD_MenuButton">
+		<GridButton ID="Button" Anchor="L,T" Size="40,40" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24" DisabledMouseMoveCallbacks="1">
+			<Image ID="Icon" Size="34,34" Anchor="C,C" Icon="ICON_CIVILIZATION_UNKNOWN" />
+		</GridButton>
+	</Instance>
+
+	<Instance Name="POCD_LobbyBanButton">
+		<Container ID="RowRoot" Anchor="L,T" Size="parent,24" Offset="0,0" ConsumeMouse="0">
+			<GridButton ID="Button" Anchor="L,T" Size="300,24" Offset="0,0" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24">
+				<Label ID="Text" Anchor="L,C" AnchorSide="O,I" Style="ShellOptionText" String="LOC_POCD_BAN_BUTTON" />
+				<Label ID="BtnText" Anchor="C,C" Style="FontNormalMedium14" Color="230,235,240,255" String="LOC_POCD_BAN_CHOOSE" />
+			</GridButton>
+		</Container>
+	</Instance>
+
+	<Instance Name="POCD_BanTabButton">
+			<GridButton ID="Button" Anchor="L,T" Size="186,36" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24">
+				<Label ID="Text" Anchor="C,C" Style="FontNormalMedium14" String="" />
+			</GridButton>
+		</Instance>
+
+	<Instance Name="POCD_BanItemInstance">
+		<GridButton ID="Button" Anchor="C,T" Size="772,44" Texture="Controls_ButtonControl.dds" SliceCorner="10,10" SliceSize="1,1" SliceTextureSize="24,24" StateOffsetIncrement="0,24">
+			<Grid ID="NameContainer" Anchor="L,C" Offset="6,0" Size="758,36" Texture="Shell_SectionHeader" SliceCorner="0,10" Color="20,55,190,100">
+				<CheckBox ID="Selected" Style="MainMenuCheck" Anchor="L,C" Offset="12,0" TextOffset="-5,0" IsChecked="1" />
+				<Label ID="Name" Anchor="L,C" Offset="58,0" Size="610,34" Style="FontNormal16" TruncateWidth="610" />
+				<Image ID="Icon" Anchor="R,C" Offset="-4,0" Size="40,40" />
+			</Grid>
+		</GridButton>
+	</Instance>
+
+	<Instance Name="PocdPickerEntry">
+		<GridButton ID="Button" Style="ButtonControl" Anchor="L,T" Size="300,44" DisabledMouseMoveCallbacks="1">
+			<Container ID="IconBox" Size="48,44" Anchor="L,C">
+				<Image ID="Icon" Size="38,38" Anchor="C,C" />
+			</Container>
+			<Label ID="Text" Anchor="L,C" Offset="50,0" Style="WhiteSemiBold14" />
+		</GridButton>
+	</Instance>
+
+	<Instance Name="IconInfoInstance">
+		<Container ID="Top" Size="400,auto">
+			<Image Texture="Controls_CircleCompass" Size="52,53" Offset="0,-2" Color="34,58,80,150">
+				<Image ID="Icon" Size="38,38" Anchor="C,C" />
+			</Image>
+			<Stack ID="TextStack" StackGrowth="Bottom" StackPadding="4" Offset="55,0">
+				<Label ID="Header" WrapWidth="324" SmallCapsType="EveryWord" SmallCaps="20" Style="FontFlair14" String="$Header$" ColorSet="ShellHeader" />
+				<Label ID="Description" WrapWidth="324" Style="DawnText" String="$Description$" />
+			</Stack>
+		</Container>
+	</Instance>
+
+	<Instance Name="HeaderInstance">
+		<Grid ID="Top" Style="DivHeader" Anchor="C,T">
+			<Label ID="Header" Style="FontFlair18" FontStyle="glow" ColorSet="ShellHeader" SmallCaps="22" SmallCapsLeading="0" SmallCapsType="EveryWord" Anchor="C,C" Align="Center" Offset="0,1" WrapWidth="340" />
+		</Grid>
+	</Instance>
+
+	<Instance Name="IconInstance">
+		<Container ID="Top" Size="400,auto">
+			<Image Texture="Controls_CircleBacking45" Size="51,51" Offset="0,-2">
+				<Image ID="Icon" Size="45,45" Anchor="C,C" Offset="0,-1" />
+			</Image>
+			<Stack ID="TextStack" StackGrowth="Bottom" StackPadding="4" Offset="55,0">
+				<Label ID="Header" WrapWidth="324" SmallCapsType="EveryWord" SmallCaps="20" Style="FontFlair14" String="$Header$" ColorSet="ShellHeader" />
+				<Label ID="Description" WrapWidth="324" Style="DawnText" String="$Description$" />
+			</Stack>
+		</Container>
+	</Instance>
+
+	<Instance Name="CivIconInstance">
+		<Container ID="Top" Size="400,auto">
+			<Image ID="IconBG" Size="44,44" Texture="CircleBacking44">
+				<Image ID="IconShadows" Size="44,44" Texture="Circle44_Darker" Color="0,0,0,50" />
+				<Image ID="IconHighlights" Size="44,44" Texture="Circle44_Lighter" Color="255,255,255,100" />
+				<Image ID="Icon" Size="44,44" Anchor="C,C" />
+			</Image>
+			<Stack ID="TextStack" StackGrowth="Bottom" StackPadding="4" Offset="55,0">
+				<Label ID="Header" WrapWidth="324" SmallCapsType="EveryWord" SmallCaps="20" Style="FontFlair14" String="$Header$" ColorSet="ShellHeader" />
+				<Label ID="Description" WrapWidth="324" Style="DawnText" String="$Description$" />
+			</Stack>
+		</Container>
+	</Instance>
+
+	<Instance Name="CivToolTip">
+		<AlphaAnim ID="CivToolTipAlpha" AlphaBegin="0" AlphaEnd="1" Speed="4" Function="Root" Cycle="Once" Size="parent,parent" Stopped="1">
+			<SlideAnim ID="CivToolTipSlide" Start="-20,0" End="0,0" Speed="4" Function="Root" Cycle="Once" Size="parent,parent">
+				<Grid ID="PocdTipGrid" Style="EnhancedToolTip" Size="parent,parent">
+					<ScrollPanel ID="InfoScrollPanel" Vertical="1" Size="parent-12,parent-25" AutoScrollBar="1" Anchor="C,T" Offset="0,9">
+						<Stack ID="InfoStack" StackGrowth="Down" Padding="8" Anchor="C,T" Offset="10,25" />
+						<ScrollBar Style="Slider_Light" Anchor="R,C" Offset="2,0" />
+					</ScrollPanel>
+				</Grid>
+			</SlideAnim>
+		</AlphaAnim>
+	</Instance>
+
+</Context>

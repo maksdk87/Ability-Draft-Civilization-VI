@@ -19,9 +19,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="en_US"><Text>Random building</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="en_US"><Text>Random improvement</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="en_US"><Text>Random unit</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="en_US"><Text>Stock binding</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="en_US"><Text>Unique items named in the ability of the leader or the civilization stay with them in the draft (Kristina: Queen's Bibliotheque, Korea: Seowon). If both name an item of the same type, the leader's item stays. Off: free draft.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="en_US"><Text>Locked by the ability "{1_Ability}" ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="en_US"><Text>Too Many Players for the Draft</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="en_US"><Text>Can not start game. The draft only covers the first {1_number} slots, and a player is in slot {2_number} or below. Close the extra slots or move the players up.</Text></Row>
 
@@ -43,9 +40,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="ru_RU"><Text>Случайное здание</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="ru_RU"><Text>Случайное улучшение</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="ru_RU"><Text>Случайный юнит</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="ru_RU"><Text>Стоковая привязка</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="ru_RU"><Text>Уникальные объекты, названные в способности лидера или цивилизации, закрепляются за ними в драфте (Кристина — Королевская библиотека, Корея — совон). Если обе способности называют объекты одного типа, остаётся объект лидера. Выключено — свободный драфт.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="ru_RU"><Text>Закреплено способностью «{1_Ability}» ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="ru_RU"><Text>Слишком много игроков для драфта</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="ru_RU"><Text>Нельзя начать игру. Драфт охватывает только первые {1_number} ячеек, а игрок находится в ячейке {2_number} или ниже. Закройте лишние ячейки или переместите игроков выше.</Text></Row>
 
@@ -67,9 +61,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="fr_FR"><Text>Bâtiment aléatoire</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="fr_FR"><Text>Aménagement aléatoire</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="fr_FR"><Text>Unité aléatoire</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="fr_FR"><Text>Liaison d'origine</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="fr_FR"><Text>Les éléments exclusifs nommés dans la compétence du dirigeant ou de la civilisation leur restent attachés dans le draft ({LOC_LEADER_KRISTINA_NAME} : {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}, {LOC_CIVILIZATION_KOREA_NAME} : {LOC_DISTRICT_SEOWON_NAME}). Si les deux nomment un élément du même type, celui du dirigeant est conservé. Désactivé : draft libre.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="fr_FR"><Text>Verrouillé par la compétence « {1_Ability} » ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="fr_FR"><Text>Trop de joueurs pour le draft</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="fr_FR"><Text>Lancement de la partie impossible. Le draft ne couvre que les {1_number} premiers emplacements, et un joueur occupe l'emplacement {2_number} ou un emplacement suivant. Fermez les emplacements en trop ou remontez les joueurs.</Text></Row>
 
@@ -91,9 +82,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="de_DE"><Text>Zufälliges Gebäude</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="de_DE"><Text>Zufällige Modernisierung</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="de_DE"><Text>Zufällige Einheit</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="de_DE"><Text>Ursprüngliche Bindung</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="de_DE"><Text>Einzigartige Objekte, die in der Fähigkeit des Anführers oder der Zivilisation genannt werden, bleiben im Draft bei ihnen ({LOC_LEADER_KRISTINA_NAME}: {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}, {LOC_CIVILIZATION_KOREA_NAME}: {LOC_DISTRICT_SEOWON_NAME}). Nennen beide ein Objekt desselben Typs, bleibt das des Anführers. Aus: freier Draft.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="de_DE"><Text>Gesperrt durch die Fähigkeit „{1_Ability}“ ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="de_DE"><Text>Zu viele Spieler für den Draft</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="de_DE"><Text>Spiel kann nicht gestartet werden. Der Draft umfasst nur die ersten {1_number} Spielerplätze, und ein Spieler ist auf Platz {2_number} oder darunter. Schließt die überzähligen Plätze oder verschiebt die Spieler nach oben.</Text></Row>
 
@@ -115,9 +103,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="it_IT"><Text>Edificio casuale</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="it_IT"><Text>Miglioramento casuale</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="it_IT"><Text>Unità casuale</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="it_IT"><Text>Legame originale</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="it_IT"><Text>Gli elementi esclusivi nominati nell'abilità del leader o della civiltà restano legati a loro nel draft ({LOC_LEADER_KRISTINA_NAME}: {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}, {LOC_CIVILIZATION_KOREA_NAME}: {LOC_DISTRICT_SEOWON_NAME}). Se entrambe nominano un elemento dello stesso tipo, resta quello del leader. Disattivato: draft libero.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="it_IT"><Text>Bloccato dall'abilità "{1_Ability}" ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="it_IT"><Text>Troppi giocatori per il draft</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="it_IT"><Text>Impossibile avviare la partita. Il draft copre solo i primi {1_number} slot e un giocatore occupa lo slot {2_number} o uno successivo. Chiudi gli slot in eccesso o sposta i giocatori più in alto.</Text></Row>
 
@@ -139,9 +124,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="es_ES"><Text>Edificio aleatorio</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="es_ES"><Text>Mejora aleatoria</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="es_ES"><Text>Unidad aleatoria</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="es_ES"><Text>Vínculo original</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="es_ES"><Text>Los elementos exclusivos nombrados en la habilidad del líder o de la civilización se quedan con ellos en el draft ({LOC_LEADER_KRISTINA_NAME}: {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}; {LOC_CIVILIZATION_KOREA_NAME}: {LOC_DISTRICT_SEOWON_NAME}). Si ambas nombran un elemento del mismo tipo, se queda el del líder. Desactivado: draft libre.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="es_ES"><Text>Bloqueado por la habilidad «{1_Ability}» ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="es_ES"><Text>Demasiados jugadores para el draft</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="es_ES"><Text>No se puede empezar la partida. El draft solo abarca las primeras {1_number} casillas y hay un jugador en la casilla {2_number} o en una posterior. Cierra las casillas sobrantes o sube a los jugadores.</Text></Row>
 
@@ -163,9 +145,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="pt_BR"><Text>Edificação aleatória</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="pt_BR"><Text>Melhoria aleatória</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="pt_BR"><Text>Unidade aleatória</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="pt_BR"><Text>Vínculo original</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="pt_BR"><Text>Itens exclusivos citados na habilidade do líder ou da civilização ficam com eles no draft ({LOC_LEADER_KRISTINA_NAME}: {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}; {LOC_CIVILIZATION_KOREA_NAME}: {LOC_DISTRICT_SEOWON_NAME}). Se ambas citarem um item do mesmo tipo, fica o do líder. Desativado: draft livre.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="pt_BR"><Text>Bloqueado pela habilidade "{1_Ability}" ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="pt_BR"><Text>Jogadores demais para o draft</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="pt_BR"><Text>Não foi possível iniciar a partida. O draft cobre apenas os primeiros {1_number} espaços de jogador, e há um jogador no espaço {2_number} ou depois dele. Feche os espaços extras ou mova os jogadores para cima.</Text></Row>
 
@@ -187,9 +166,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="pl_PL"><Text>Losowa budowla</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="pl_PL"><Text>Losowe ulepszenie</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="pl_PL"><Text>Losowa jednostka</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="pl_PL"><Text>Pierwotne powiązanie</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="pl_PL"><Text>Unikalne obiekty wymienione w umiejętności przywódcy lub cywilizacji pozostają przy nich w drafcie ({LOC_LEADER_KRISTINA_NAME}: {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}, {LOC_CIVILIZATION_KOREA_NAME}: {LOC_DISTRICT_SEOWON_NAME}). Jeśli obie wymieniają obiekt tego samego typu, zostaje obiekt przywódcy. Wyłączone: wolny draft.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="pl_PL"><Text>Zablokowane przez umiejętność „{1_Ability}” ({2_Owner}).</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="pl_PL"><Text>Za dużo graczy dla draftu</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="pl_PL"><Text>Nie można rozpocząć rozgrywki. Draft obejmuje tylko pierwsze miejsca graczy (liczba miejsc: {1_number}), a gracz zajmuje miejsce nr {2_number} lub dalsze. Zamknij nadmiarowe miejsca lub przesuń graczy wyżej.</Text></Row>
 
@@ -211,9 +187,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="ja_JP"><Text>ランダムな建造物</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="ja_JP"><Text>ランダムな施設</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="ja_JP"><Text>ランダムなユニット</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="ja_JP"><Text>本来の紐付け</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="ja_JP"><Text>指導者または文明の能力で名前が挙がっている固有の要素は、ドラフトでもその指導者・文明に固定されます（{LOC_LEADER_KRISTINA_NAME}：{LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}、{LOC_CIVILIZATION_KOREA_NAME}：{LOC_DISTRICT_SEOWON_NAME}）。両方が同じ種類の要素を挙げている場合は、指導者の要素が残ります。オフ：自由なドラフト。</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="ja_JP"><Text>能力「{1_Ability}」（{2_Owner}）により固定されています。</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="ja_JP"><Text>ドラフトのプレイヤー数が多すぎます</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="ja_JP"><Text>ゲームを開始できません。ドラフトは最初の{1_number}スロットのみが対象で、{2_number}番目以降のスロットにプレイヤーがいます。余分なスロットを閉じるか、プレイヤーを上に移動してください。</Text></Row>
 
@@ -235,9 +208,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="ko_KR"><Text>무작위 건물</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="ko_KR"><Text>무작위 시설</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="ko_KR"><Text>무작위 유닛</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="ko_KR"><Text>원래 귀속</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="ko_KR"><Text>지도자 또는 문명의 능력에 이름이 나오는 고유 요소는 드래프트에서도 그 지도자나 문명에 고정됩니다({LOC_LEADER_KRISTINA_NAME}: {LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}, {LOC_CIVILIZATION_KOREA_NAME}: {LOC_DISTRICT_SEOWON_NAME}). 둘 다 같은 종류의 요소를 지정하면 지도자의 요소가 남습니다. 끄기: 자유 드래프트.</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="ko_KR"><Text>능력 "{1_Ability}"({2_Owner})에 의해 고정됨.</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="ko_KR"><Text>드래프트 인원 초과</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="ko_KR"><Text>게임을 시작할 수 없습니다. 드래프트는 처음 {1_number}개 슬롯만 대상으로 하며, {2_number}번째 이후 슬롯에 플레이어가 있습니다. 남는 슬롯을 닫거나 플레이어를 위로 옮기십시오.</Text></Row>
 
@@ -259,9 +229,6 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="zh_Hans_CN"><Text>随机的建筑</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="zh_Hans_CN"><Text>随机的改良设施</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="zh_Hans_CN"><Text>随机的单位</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="zh_Hans_CN"><Text>原始绑定</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="zh_Hans_CN"><Text>领袖或文明能力中提到的特色项目在选秀中仍归其所有（{LOC_LEADER_KRISTINA_NAME}：{LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}，{LOC_CIVILIZATION_KOREA_NAME}：{LOC_DISTRICT_SEOWON_NAME}）。如果两者都提到同一类型的项目，则保留领袖的项目。关闭：自由选秀。</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="zh_Hans_CN"><Text>被能力“{1_Ability}”（{2_Owner}）锁定。</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="zh_Hans_CN"><Text>选秀玩家过多</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="zh_Hans_CN"><Text>游戏无法开始。选秀仅支持前{1_number}个玩家槽位，而有玩家位于第{2_number}个或之后的槽位。请关闭多余的槽位或将玩家上移。</Text></Row>
 
@@ -283,10 +250,307 @@
 		<Row Tag="LOC_POCD_RANDOM_BUILDING" Language="zh_Hant_HK"><Text>隨機的建築</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_IMPROVEMENT" Language="zh_Hant_HK"><Text>隨機的改良設施</Text></Row>
 		<Row Tag="LOC_POCD_RANDOM_UNIT" Language="zh_Hant_HK"><Text>隨機的單位</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_NAME" Language="zh_Hant_HK"><Text>原始綁定</Text></Row>
-		<Row Tag="LOC_POCD_STOCK_BIND_DESC" Language="zh_Hant_HK"><Text>領袖或文明能力中提到的特色項目在選秀中仍歸其所有（{LOC_LEADER_KRISTINA_NAME}：{LOC_BUILDING_QUEENS_BIBLIOTHEQUE_NAME}，{LOC_CIVILIZATION_KOREA_NAME}：{LOC_DISTRICT_SEOWON_NAME}）。如果兩者都提到同一類型的項目，則保留領袖的項目。關閉：自由選秀。</Text></Row>
-		<Row Tag="LOC_POCD_LOCKED_BY" Language="zh_Hant_HK"><Text>被能力「{1_Ability}」（{2_Owner}）鎖定。</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS" Language="zh_Hant_HK"><Text>選秀玩家過多</Text></Row>
 		<Row Tag="LOC_POCD_READY_BLOCKED_SLOTS_TT" Language="zh_Hant_HK"><Text>遊戲無法開始。選秀僅支援前{1_number}個玩家槽位，而有玩家位於第{2_number}個或之後的槽位。請關閉多餘的槽位或將玩家上移。</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="de_DE"><Text>Verbote</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="de_DE"><Text>Ability Draft — Verbote</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="de_DE"><Text>Verboten gesamt: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="de_DE"><Text>Verboten: {B} | Aktiv: {N} | Gesamt: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="de_DE"><Text>Alle erlauben</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="de_DE"><Text>Alle verbieten</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="de_DE"><Text>Nur der Gastgeber kann Verbote ändern</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="de_DE"><Text>Abbrechen</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="de_DE"><Text>Übernehmen</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="de_DE"><Text>Anführer</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="de_DE"><Text>Zivilisationen</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="de_DE"><Text>Bezirke</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="de_DE"><Text>Gebäude</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="de_DE"><Text>Verbesserungen</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="de_DE"><Text>Einheiten</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="en_US"><Text>Bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="en_US"><Text>Ability Draft - Bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="en_US"><Text>Banned total: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="en_US"><Text>Banned: {B} | Enabled: {N} | Total: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="en_US"><Text>All enabled</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="en_US"><Text>Ban all</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="en_US"><Text>Only the host can change bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="en_US"><Text>Cancel</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="en_US"><Text>Apply</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="en_US"><Text>Leaders</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="en_US"><Text>Civilizations</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="en_US"><Text>Districts</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="en_US"><Text>Buildings</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="en_US"><Text>Improvements</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="en_US"><Text>Units</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="es_ES"><Text>Vetos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="es_ES"><Text>Ability Draft — Vetos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="es_ES"><Text>Total vetados: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="es_ES"><Text>Vetados: {B} | Activos: {N} | Total: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="es_ES"><Text>Permitir todos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="es_ES"><Text>Vetar todos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="es_ES"><Text>Solo el anfitrión puede cambiar los vetos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="es_ES"><Text>Cancelar</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="es_ES"><Text>Aplicar</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="es_ES"><Text>Líderes</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="es_ES"><Text>Civilizaciones</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="es_ES"><Text>Distritos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="es_ES"><Text>Edificios</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="es_ES"><Text>Mejoras</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="es_ES"><Text>Unidades</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="fr_FR"><Text>Bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="fr_FR"><Text>Ability Draft - Bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="fr_FR"><Text>Bannis au total : {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="fr_FR"><Text>Bannis : {B} | Actifs : {N} | Total : {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="fr_FR"><Text>Tout activer</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="fr_FR"><Text>Tout bannir</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="fr_FR"><Text>Seul l’hôte peut modifier les bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="fr_FR"><Text>Annuler</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="fr_FR"><Text>Appliquer</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="fr_FR"><Text>Chefs</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="fr_FR"><Text>Civilisations</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="fr_FR"><Text>Quartiers</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="fr_FR"><Text>Bâtiments</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="fr_FR"><Text>Aménagements</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="fr_FR"><Text>Unités</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="it_IT"><Text>Ban</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="it_IT"><Text>Ability Draft — Ban</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="it_IT"><Text>Totale banditi: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="it_IT"><Text>Banditi: {B} | Attivi: {N} | Totale: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="it_IT"><Text>Tutti attivi</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="it_IT"><Text>Banna tutti</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="it_IT"><Text>Solo l’host può modificare i ban</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="it_IT"><Text>Annulla</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="it_IT"><Text>Applica</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="it_IT"><Text>Capi</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="it_IT"><Text>Civiltà</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="it_IT"><Text>Quartieri</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="it_IT"><Text>Edifici</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="it_IT"><Text>Miglioramenti</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="it_IT"><Text>Unità</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="ja_JP"><Text>BAN設定</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="ja_JP"><Text>Ability Draft — BAN設定</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="ja_JP"><Text>BAN合計: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="ja_JP"><Text>BAN: {B} | 有効: {N} | 合計: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="ja_JP"><Text>すべて有効</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="ja_JP"><Text>すべてBAN</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="ja_JP"><Text>BANを変更できるのはホストのみです</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="ja_JP"><Text>キャンセル</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="ja_JP"><Text>適用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="ja_JP"><Text>指導者</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="ja_JP"><Text>文明</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="ja_JP"><Text>地区</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="ja_JP"><Text>建造物</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="ja_JP"><Text>改良</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="ja_JP"><Text>ユニット</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="ko_KR"><Text>밴 설정</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="ko_KR"><Text>Ability Draft — 밴 설정</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="ko_KR"><Text>밴 총계: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="ko_KR"><Text>밴: {B} | 활성: {N} | 총계: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="ko_KR"><Text>모두 활성</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="ko_KR"><Text>모두 밴</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="ko_KR"><Text>호스트만 밴을 변경할 수 있습니다</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="ko_KR"><Text>취소</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="ko_KR"><Text>적용</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="ko_KR"><Text>지도자</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="ko_KR"><Text>문명</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="ko_KR"><Text>지구</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="ko_KR"><Text>건물</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="ko_KR"><Text>개량</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="ko_KR"><Text>유닛</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="pl_PL"><Text>Bany</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="pl_PL"><Text>Ability Draft — Bany</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="pl_PL"><Text>Zbanowano łącznie: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="pl_PL"><Text>Zbanowane: {B} | Dostępne: {N} | Razem: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="pl_PL"><Text>Wszystkie dostępne</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="pl_PL"><Text>Zbanuj wszystkie</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="pl_PL"><Text>Tylko gospodarz może zmieniać bany</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="pl_PL"><Text>Anuluj</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="pl_PL"><Text>Zastosuj</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="pl_PL"><Text>Przywódcy</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="pl_PL"><Text>Cywilizacje</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="pl_PL"><Text>Dzielnice</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="pl_PL"><Text>Budynki</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="pl_PL"><Text>Ulepszenia</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="pl_PL"><Text>Jednostki</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="pt_BR"><Text>Banimentos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="pt_BR"><Text>Ability Draft — Banimentos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="pt_BR"><Text>Total banidos: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="pt_BR"><Text>Banidos: {B} | Ativos: {N} | Total: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="pt_BR"><Text>Permitir todos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="pt_BR"><Text>Banir todos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="pt_BR"><Text>Somente o anfitrião pode alterar os bans</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="pt_BR"><Text>Cancelar</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="pt_BR"><Text>Aplicar</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="pt_BR"><Text>Líderes</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="pt_BR"><Text>Civilizações</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="pt_BR"><Text>Distritos</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="pt_BR"><Text>Edifícios</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="pt_BR"><Text>Melhorias</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="pt_BR"><Text>Unidades</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="ru_RU"><Text>Баны</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="ru_RU"><Text>Ability Draft — Баны</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="ru_RU"><Text>Всего запрещено: {TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="ru_RU"><Text>Запрещено: {B} | Доступно: {N} | Всего: {T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="ru_RU"><Text>Все доступны</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="ru_RU"><Text>Запретить все</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="ru_RU"><Text>Менять баны может только хост</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="ru_RU"><Text>Отмена</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="ru_RU"><Text>Применить</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="ru_RU"><Text>Лидеры</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="ru_RU"><Text>Цивилизации</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="ru_RU"><Text>Районы</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="ru_RU"><Text>Здания</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="ru_RU"><Text>Улучшения</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="ru_RU"><Text>Юниты</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="zh_Hans_CN"><Text>禁用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="zh_Hans_CN"><Text>Ability Draft — 禁用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="zh_Hans_CN"><Text>已禁用总数：{TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="zh_Hans_CN"><Text>禁用：{B} | 启用：{N} | 总数：{T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="zh_Hans_CN"><Text>全部启用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="zh_Hans_CN"><Text>全部禁用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="zh_Hans_CN"><Text>只有房主可以修改禁用列表</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="zh_Hans_CN"><Text>取消</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="zh_Hans_CN"><Text>应用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="zh_Hans_CN"><Text>领袖</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="zh_Hans_CN"><Text>文明</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="zh_Hans_CN"><Text>区域</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="zh_Hans_CN"><Text>建筑</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="zh_Hans_CN"><Text>改良设施</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="zh_Hans_CN"><Text>单位</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BUTTON" Language="zh_Hant_HK"><Text>禁用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TITLE" Language="zh_Hant_HK"><Text>Ability Draft — 禁用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TOTAL" Language="zh_Hant_HK"><Text>已禁用總數：{TOTAL}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_SUMMARY" Language="zh_Hant_HK"><Text>禁用：{B} | 啟用：{N} | 總數：{T}</Text></Row>
+		<Row Tag="LOC_POCD_BAN_ALLOW_ALL" Language="zh_Hant_HK"><Text>全部啟用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_BAN_ALL" Language="zh_Hant_HK"><Text>全部禁用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_HOST_ONLY" Language="zh_Hant_HK"><Text>只有房主可以修改禁用列表</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CANCEL" Language="zh_Hant_HK"><Text>取消</Text></Row>
+		<Row Tag="LOC_POCD_BAN_OK" Language="zh_Hant_HK"><Text>套用</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_L" Language="zh_Hant_HK"><Text>領袖</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_C" Language="zh_Hant_HK"><Text>文明</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_D" Language="zh_Hant_HK"><Text>區域</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_B" Language="zh_Hant_HK"><Text>建築</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_I" Language="zh_Hant_HK"><Text>改良設施</Text></Row>
+		<Row Tag="LOC_POCD_BAN_TAB_U" Language="zh_Hant_HK"><Text>單位</Text></Row>
+			<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="ru_RU"><Text>Показать выбор игроков в драфте</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="en_US"><Text>Show players' draft picks</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="de_DE"><Text>Draft-Auswahl anzeigen</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="es_ES"><Text>Ver selección del draft</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="fr_FR"><Text>Voir les choix du draft</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="it_IT"><Text>Mostra scelte draft</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="ja_JP"><Text>ドラフト選択を表示</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="ko_KR"><Text>드래프트 선택 보기</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="pl_PL"><Text>Pokaż wybory draftu</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="pt_BR"><Text>Mostrar escolhas do draft</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="zh_Hans_CN"><Text>查看选秀选择</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_VIEWER_TT" Language="zh_Hant_HK"><Text>查看選秀選擇</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="ru_RU"><Text>Ability Draft — выбор игроков</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="en_US"><Text>Ability Draft — Player Picks</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="de_DE"><Text>Ability Draft — Auswahl der Spieler</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="es_ES"><Text>Ability Draft — Elecciones</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="fr_FR"><Text>Ability Draft — Choix des joueurs</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="it_IT"><Text>Ability Draft — Scelte giocatori</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="ja_JP"><Text>Ability Draft — プレイヤーの選択</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="ko_KR"><Text>Ability Draft — 플레이어 선택</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="pl_PL"><Text>Ability Draft — wybory graczy</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="pt_BR"><Text>Ability Draft — Escolhas dos jogadores</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="zh_Hans_CN"><Text>Ability Draft — 玩家选择</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_TITLE" Language="zh_Hant_HK"><Text>Ability Draft — 玩家選擇</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="ru_RU"><Text>Закрыть</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="en_US"><Text>Close</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="de_DE"><Text>Schließen</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="es_ES"><Text>Cerrar</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="fr_FR"><Text>Fermer</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="it_IT"><Text>Chiudi</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="ja_JP"><Text>閉じる</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="ko_KR"><Text>닫기</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="pl_PL"><Text>Zamknij</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="pt_BR"><Text>Fechar</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="zh_Hans_CN"><Text>关闭</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_CLOSE" Language="zh_Hant_HK"><Text>關閉</Text></Row>
+			<Row Tag="LOC_POCD_BAN_CHOOSE" Language="ru_RU"><Text>Выбрать</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="en_US"><Text>Choose</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="de_DE"><Text>Wählen</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="es_ES"><Text>Elegir</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="fr_FR"><Text>Choisir</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="it_IT"><Text>Scegli</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="ja_JP"><Text>選択</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="ko_KR"><Text>선택</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="pl_PL"><Text>Wybierz</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="pt_BR"><Text>Escolher</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="zh_Hans_CN"><Text>选择</Text></Row>
+		<Row Tag="LOC_POCD_BAN_CHOOSE" Language="zh_Hant_HK"><Text>選擇</Text></Row>
+			<Row Tag="LOC_POCD_INGAME_KIND_L" Language="ru_RU"><Text>Лидер</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="ru_RU"><Text>Цивилизация</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="ru_RU"><Text>Район</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="ru_RU"><Text>Здание</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="ru_RU"><Text>Улучшение</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="ru_RU"><Text>Юнит</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="en_US"><Text>Leader</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="en_US"><Text>Civilization</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="en_US"><Text>District</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="en_US"><Text>Building</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="en_US"><Text>Improvement</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="en_US"><Text>Unit</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="de_DE"><Text>Anführer</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="de_DE"><Text>Zivilisation</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="de_DE"><Text>Bezirk</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="de_DE"><Text>Gebäude</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="de_DE"><Text>Ausbesserung</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="de_DE"><Text>Einheit</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="es_ES"><Text>Líder</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="es_ES"><Text>Civilización</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="es_ES"><Text>Distrito</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="es_ES"><Text>Edificio</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="es_ES"><Text>Mejora</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="es_ES"><Text>Unidad</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="fr_FR"><Text>Dirigeant</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="fr_FR"><Text>Civilisation</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="fr_FR"><Text>Quartier</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="fr_FR"><Text>Bâtiment</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="fr_FR"><Text>Amélioration</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="fr_FR"><Text>Unité</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="it_IT"><Text>Leader</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="it_IT"><Text>Civiltà</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="it_IT"><Text>Distretto</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="it_IT"><Text>Edificio</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="it_IT"><Text>Miglioramento</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="it_IT"><Text>Unità</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="ja_JP"><Text>指導者</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="ja_JP"><Text>文明</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="ja_JP"><Text>地区</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="ja_JP"><Text>建造物</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="ja_JP"><Text>改善</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="ja_JP"><Text>ユニット</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="ko_KR"><Text>지도자</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="ko_KR"><Text>문명</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="ko_KR"><Text>구역</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="ko_KR"><Text>걸물</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="ko_KR"><Text>개선</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="ko_KR"><Text>유닛</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="pl_PL"><Text>Przywódca</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="pl_PL"><Text>Cywilizacja</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="pl_PL"><Text>Dzielnica</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="pl_PL"><Text>Budynek</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="pl_PL"><Text>Ulepszenie</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="pl_PL"><Text>Jednostka</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="pt_BR"><Text>Líder</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="pt_BR"><Text>Civilização</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="pt_BR"><Text>Distrito</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="pt_BR"><Text>Edifício</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="pt_BR"><Text>Melhoria</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="pt_BR"><Text>Unidade</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="zh_Hans_CN"><Text>领袖</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="zh_Hans_CN"><Text>文明</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="zh_Hans_CN"><Text>区域</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="zh_Hans_CN"><Text>建筑</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="zh_Hans_CN"><Text>改良设施</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="zh_Hans_CN"><Text>单位</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_L" Language="zh_Hant_HK"><Text>領袖</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_C" Language="zh_Hant_HK"><Text>文明</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_D" Language="zh_Hant_HK"><Text>區域</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_B" Language="zh_Hant_HK"><Text>建築</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_I" Language="zh_Hant_HK"><Text>改良設施</Text></Row>
+		<Row Tag="LOC_POCD_INGAME_KIND_U" Language="zh_Hant_HK"><Text>單位</Text></Row>
 	</LocalizedText>
 </GameData>
